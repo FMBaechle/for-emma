@@ -411,6 +411,24 @@ h1,h2,h3,.top .de,.xc-de,.panel h2,.giftcard h3,.tk-stubin b,.santaPop .say b,.e
 .photoBox img{display:block;width:100%;max-height:70vh;object-fit:contain}
 .photoBox figcaption{font:600 13px var(--f-body);color:#4d5c54;text-align:center;margin-top:8px}
 
+/* v11.2 countdown tiles, pan arrows */
+.top{display:flex;flex-direction:column;align-items:center}
+.countdown{display:flex;flex-direction:column;align-items:center;gap:5px;margin-top:10px;padding:0;background:none;border:0;white-space:normal}
+.countdown.gone,.countdown[hidden]{display:none}
+.cd-tiles{display:flex;gap:6px}
+.cd-tiles span{display:flex;flex-direction:column;align-items:center;min-width:54px;padding:6px 4px 4px;background:#fff;border-radius:10px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.cd-tiles b{font:700 24px/1 var(--f-display);color:var(--red);font-variant-numeric:tabular-nums}
+.cd-tiles i{font:600 10px var(--f-body);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-top:3px}
+.countdown small{font:500 12px var(--f-body);color:#fff;text-shadow:0 1px 0 rgba(60,0,10,.5)}
+.hint{margin-top:10px;animation:none!important}
+.hint.show{animation:none}
+.pan{position:absolute;top:58%;z-index:5;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--red);font:700 24px/1 var(--f-body);display:none;place-items:center;padding:0 0 3px;box-shadow:0 2px 0 rgba(0,0,0,.2);cursor:pointer}
+#panL{left:max(8px,env(safe-area-inset-left,0px))}#panR{right:max(8px,env(safe-area-inset-right,0px))}
+body.portrait #app.inside:not(.outside) .pan{display:grid}
+.pan.off{opacity:.25;pointer-events:none}
+body.portrait #int{touch-action:none}
+@media (max-width:400px){.cd-tiles span{min-width:48px}.cd-tiles b{font-size:21px}}
+
 @media (prefers-reduced-motion: reduce){
   .aurora,.hop,.wave,.nod,.graze,.tail,.legF,.legB,.winsleigh{animation:none!important}
 }
@@ -546,7 +564,7 @@ h1,h2,h3,.top .de,.xc-de,.panel h2,.giftcard h3,.tk-stubin b,.santaPop .say b,.e
     <g id="front" class="ink"></g>
 
     <g id="parade" class="parade"><g id="paradeInner" class="ink" transform="translate(0,688) scale(.78)"></g></g>
-    <g transform="translate(0,704)"><g class="penguin"><g class="ink" transform="rotate(-4)">
+    <g transform="translate(0,676)"><g class="penguin"><g class="ink" transform="rotate(-4)">
       <ellipse cx="0" cy="-12" rx="30" ry="13" fill="#20352b"/><ellipse cx="4" cy="-6" rx="22" ry="7" fill="#fbfbfb"/>
       <circle cx="30" cy="-20" r="11" fill="#20352b"/><ellipse cx="32" cy="-18" rx="6" ry="5" fill="#fbfbfb"/><circle cx="34" cy="-22" r="1.8" fill="#121f19"/>
       <path d="M40 -20 l10 2 l-10 3z" fill="#f0a030"/><path d="M-30 -12 l-10 -4 l2 8z M-30 -8 l-10 2 l6 5z" fill="#f0a030"/>
@@ -772,13 +790,14 @@ h1,h2,h3,.top .de,.xc-de,.panel h2,.giftcard h3,.tk-stubin b,.santaPop .say b,.e
     <h1>Merry Christmas, <span id="herName">Emma</span></h1>
     <div class="de" lang="de">Frohe Weihnachten</div>
     <p id="sub">It's Christmas Eve, and someone is on his way…</p>
-    <div class="countdown" id="cd" hidden><span>Opens Dec 24 · 5 PM Toronto</span><b id="cdv">…</b></div>
+    <div class="countdown" id="cd" hidden><div class="cd-tiles"><span><b id="cdD">–</b><i>days</i></span><span><b id="cdH">–</b><i>hrs</i></span><span><b id="cdM">–</b><i>min</i></span><span><b id="cdS">–</b><i>sec</i></span></div><small>until it opens · Dec 24, 5 PM Toronto</small><b id="cdv" hidden></b></div>
     <div class="hint" id="hint">Tap the present</div>
   </div>
   <button class="iconbtn" id="music" aria-label="Play music" title="Music">♪</button>
   <button class="skip" id="skip" hidden>Skip intro ›</button>
   <button class="iconbtn door" id="goOut" hidden aria-label="Step outside" title="Step outside"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 11 L12 3 L21 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10 V20 H18.5 V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20 V14 H14 V20" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 5 V3 H18 V7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
   <button class="iconbtn door" id="goIn" hidden aria-label="Go back inside" title="Go back inside"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3 C14 7 18 9 18 14 A6 6 0 0 1 6 14 C6 11 8 9 9 7 C10 10 11 11 12 11 C12 8 11 6 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+  <button class="pan" id="panL" aria-label="Look left">‹</button><button class="pan" id="panR" aria-label="Look right">›</button>
   <div class="toast" id="toast"></div>
   <div class="photoBox" id="photoBox" hidden role="dialog" aria-label="Photo"><figure><img id="photoBig" alt="Emma and Felix in front of a hot air balloon in Morocco"><figcaption>Morocco, October 2026 · tap to close</figcaption></figure></div>
   <div class="santaPop" id="santaPop" hidden>
@@ -1052,14 +1071,28 @@ let VB={}, SL=.72;
 function fit(){
   const portrait = innerWidth/innerHeight < 0.95;
   VB.ext = portrait ? [300,-150,440,860] : [0,-120,1000,820];
-  VB.int = portrait ? [340,-160,520,900] : [0,-90,1000,790];
+  const keepX = VB.int && VB.int[2]===440 ? VB.int[0] : 385;
+  VB.int = portrait ? [keepX,-160,440,900] : [0,-90,1000,790];
+  document.body.classList.toggle("portrait", portrait);
   SL = portrait ? .52 : .72; $("#sleighInner").setAttribute("transform",`scale(${SL})`);
   if(!cam.active) ext.setAttribute("viewBox", VB.ext.join(" "));
   int.setAttribute("viewBox", VB.int.join(" "));
   $("#moon").setAttribute("transform", portrait ? "translate(-70,180)" : "translate(120,90)");
   sizeFx();
+  updPan();
 }
 addEventListener("resize", fit);
+/* portrait: swipe or tap the arrows to look around the living room */
+function setIntX(x,anim){ const v=VB.int; if(v[2]>=1000) return; const to=Math.max(0,Math.min(1000-v[2],x));
+  if(!anim){ v[0]=to; int.setAttribute("viewBox",v.join(" ")); updPan(); return; }
+  const from=v[0], t0=performance.now(); (function st(t){ const k=Math.min(1,(t-t0)/600), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; v[0]=from+(to-from)*e; int.setAttribute("viewBox",v.join(" ")); if(k<1) requestAnimationFrame(st); else updPan(); })(t0); }
+function updPan(){ const v=VB.int; $("#panL").classList.toggle("off", v[0]<=2); $("#panR").classList.toggle("off", v[0]>=1000-v[2]-2); }
+let drag=null, dragged=false;
+int.addEventListener("pointerdown",e=>{ if(VB.int[2]>=1000) return; drag={x:e.clientX,vx:VB.int[0]}; dragged=false; });
+addEventListener("pointermove",e=>{ if(!drag) return; const dx=e.clientX-drag.x; if(Math.abs(dx)>8) dragged=true; if(dragged) setIntX(drag.vx-dx*VB.int[2]/int.clientWidth); });
+addEventListener("pointerup",()=>{ drag=null; }); addEventListener("pointercancel",()=>{ drag=null; });
+int.addEventListener("click",e=>{ if(dragged){ e.stopPropagation(); e.preventDefault(); dragged=false; } },true);
+$("#panL").onclick=()=>setIntX(VB.int[0]-220,true); $("#panR").onclick=()=>setIntX(VB.int[0]+220,true);
 
 /* ================= scenery builders ================= */
 function pine(x,y,s,o={}){
@@ -1354,8 +1387,10 @@ function thud(){ const a=ac(); if(!a) return; const t=a.currentTime, o=a.createO
 /* ================= countdown / toast ================= */
 function fmtLeft(ms){ if(ms<=0) return "now"; const m=Math.floor(ms/60000), d=Math.floor(m/1440), h=Math.floor(m%1440/60), mm=m%60;
   return d>0?`in ${d} d ${h} h ${mm} min`:`in ${h} h ${mm} min`; }
-function tick(){ const left=new Date(CONFIG.unlockAtUTC)-Date.now(); $("#cdv").textContent = state.opened ? "opened ✓" : (left<=0 ? "now ✓" : fmtLeft(left)); $("#cd").classList.toggle("gone",state.opened); }
-setInterval(tick,15000);
+function tick(){ const left=new Date(CONFIG.unlockAtUTC)-Date.now(); const z=n=>String(n).padStart(2,"0");
+  const sec=Math.max(0,Math.floor(left/1000)); $("#cdD").textContent=Math.floor(sec/86400); $("#cdH").textContent=z(Math.floor(sec%86400/3600)); $("#cdM").textContent=z(Math.floor(sec%3600/60)); $("#cdS").textContent=z(sec%60);
+  $("#cd").classList.toggle("gone", state.opened || left<=0); }
+setInterval(tick,1000);
 let toastT;
 function toast(html,ms=3200){ const t=$("#toast"); t.innerHTML=html; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),ms); }
 
@@ -1476,10 +1511,10 @@ $("#skip").onclick=()=>{ $("#flash").classList.add("on"); setTimeout(()=>goInsid
 
 /* ================= small gifts (after opening) ================= */
 const GIFTS=[
-  {id:"pilates", x:410,y:650, w:60,h:48, box:"#f08aa0", rib:"#fff3c4", tag:"no. 1", modal:"m-pilates"},
+  {id:"pilates", x:432,y:650, w:60,h:48, box:"#f08aa0", rib:"#fff3c4", tag:"no. 1", modal:"m-pilates"},
   {id:"sushi",   x:555,y:664, w:58,h:44, box:"#f8f3ea", rib:"#bc002d", tag:"no. 2", modal:"m-sushi", dot:true},
-  {id:"p1",      x:695,y:624, w:64,h:54, box:"#296348", rib:"#f2c14e", tag:"no. 3", person:true},
-  {id:"letter",  x:808,y:662, w:54,h:36, box:"#fff3e2", rib:"#c8102e", tag:"a letter", modal:"m-letter", env:true},
+  {id:"p1",      x:680,y:624, w:64,h:54, box:"#296348", rib:"#f2c14e", tag:"no. 3", person:true},
+  {id:"letter",  x:782,y:662, w:54,h:36, box:"#fff3e2", rib:"#c8102e", tag:"a letter", modal:"m-letter", env:true},
 ];
 function giftMarkup(g){
   const w=g.w,h=g.h, lid=10;
@@ -1535,7 +1570,7 @@ function tryOpenBig(){
   big.classList.add("shake"); const a=ac(); if(a){bell(N.D5,a.currentTime,.6,.08);bell(N.D5,a.currentTime+.25,.6,.08);}
   setTimeout(()=>{ big.classList.remove("shake"); big.classList.add("open"); chime(); const r=$("#bigBody").getBoundingClientRect(); burstAt(r.left+r.width/2, r.top+r.height/2); },1000);
   setTimeout(revealSmallGifts,1700);
-  setTimeout(()=>{ big.style.display="none"; $("#sub").textContent="Two for tonight, one for when I'm with you."; $("#hint").textContent="Start with the pink one"; $("#hint").classList.add("show"); },2900);
+  setTimeout(()=>{ big.style.display="none"; if(VB.int[2]<1000) setIntX(385,true); $("#sub").textContent="Two for tonight, one for when I'm with you."; $("#hint").textContent="Start with the pink one"; $("#hint").classList.add("show"); },2900);
 }
 big.addEventListener("click",tryOpenBig);
 big.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tryOpenBig()}});
