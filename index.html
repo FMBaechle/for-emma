@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#070a22">
 <title>Christmas for Emma</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Young+Serif&family=Work+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Josefin+Sans:wght@600;700&family=Work+Sans:wght@400;500;600;700;800&display=swap">
 <style>
 /* Layout: a two-act story on one screen. Act 1 = snowy village at night (SVG, camera zooms into a window). Act 2 = cosy living room (SVG). Gifts open in modal "rooms". Single warm night look by design. */
 :root{
@@ -308,7 +308,7 @@ svg .tw{animation:tw 3s ease-in-out infinite}
 
 
 /* ================= Nordic folk restyle (v11) ================= */
-:root{--f-display:"Young Serif",Georgia,serif;--f-body:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+:root{--f-display:"Josefin Sans","Work Sans",sans-serif;--f-body:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --red:#c8102e;--green:#1f4d3a;--green2:#2c6a50;--pink:#f6c9cf;--mustard:#e9b949;--ink:#14281f;--paper:#ffffff;--gold:#f2c14e;--muted:#d6eadf;--night:#173d2e}
 body{background:#173d2e}
 #app{background:#173d2e}
@@ -387,6 +387,29 @@ h1,h2,h3,.top .de,.xc-de,.panel h2,.giftcard h3,.tk-stubin b,.santaPop .say b,.e
 .santaPop .say .when{color:var(--green)}
 .santaPop .say button{background:var(--red);font-family:var(--f-body);font-weight:600}
 .say-pop{font-family:var(--f-body);font-weight:600;font-size:16px;fill:#fff}
+
+/* v11.1 header calm-down + photo box */
+.top h1{font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(19px,5.3vw,44px);line-height:1.1;padding:0 50px}
+.top .de{font-size:12px;margin-top:4px}
+.top p{font-size:14px;margin-top:8px}
+.top:has(.hint.show) #sub{display:none}
+.hint{font:600 15px var(--f-body);letter-spacing:.02em;margin-top:8px;color:#fff;background:var(--green);display:inline-block;padding:6px 14px;border-radius:999px;text-shadow:none}
+.hint:not(.show){display:none}
+.countdown{margin-top:8px}
+.countdown.gone{display:none}
+.panel h2,.giftcard.ticket h3,.xcard h1,.santaPop .say b,.toast b{font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.panel h2{font-size:clamp(22px,6vw,32px)}
+.xcard h1{font-size:clamp(26px,7.6vw,32px);line-height:1.1}
+.giftcard.ticket h3{font-size:clamp(21px,6vw,28px)}
+.santaPop .say b{font-size:19px}.toast b{font-size:20px}
+.xc-sign{font:700 17px var(--f-display);text-transform:uppercase;letter-spacing:.06em}
+.giftcard.ticket .hand{font:600 15px var(--f-body)}
+.env-addr{font:700 clamp(22px,7vw,30px)/1 var(--f-display);text-transform:uppercase;letter-spacing:.06em}
+.env-seal span{font:700 clamp(17px,5vw,22px)/1 var(--f-display)}
+.photoBox{position:absolute;inset:0;z-index:25;background:rgba(15,40,30,.85);display:grid;place-items:center;padding:24px}
+.photoBox figure{margin:0;background:#fff;padding:10px 10px 8px;border-radius:6px;max-width:min(420px,88vw);transform:rotate(-1.5deg);box-shadow:0 14px 0 rgba(0,0,0,.25)}
+.photoBox img{display:block;width:100%;max-height:70vh;object-fit:contain}
+.photoBox figcaption{font:600 13px var(--f-body);color:#4d5c54;text-align:center;margin-top:8px}
 
 @media (prefers-reduced-motion: reduce){
   .aurora,.hop,.wave,.nod,.graze,.tail,.legF,.legB,.winsleigh{animation:none!important}
@@ -658,15 +681,15 @@ h1,h2,h3,.top .de,.xc-de,.panel h2,.giftcard h3,.tk-stubin b,.santaPop .say b,.e
       <g><rect x="380" y="246" width="12" height="30" rx="2" fill="#f5ecd8"/><path class="candle" d="M386 246 q-5 -8 0 -16 q5 8 0 16z" fill="#f2c14e"/><circle cx="386" cy="236" r="14" fill="url(#warm2)" opacity=".7"/></g>
       <g><rect x="608" y="236" width="12" height="40" rx="2" fill="#f5ecd8"/><path class="candle" d="M614 236 q-5 -8 0 -16 q5 8 0 16z" fill="#f2c14e"/><circle cx="614" cy="226" r="14" fill="url(#warm2)" opacity=".7"/></g>
       <!-- picture frame (later: photo of the two of you) -->
-      <g id="frame" class="egg">
+      <g transform="translate(500 254) scale(.68) translate(-500 -254)"><g id="frame" class="egg">
         <rect x="440" y="84" width="120" height="170" rx="5" fill="#c9a36b"/>
         <rect x="444" y="88" width="112" height="162" rx="3" fill="none" stroke="#a8824e" stroke-width="2"/>
         <rect x="450" y="94" width="100" height="150" fill="#f3e2c7"/>
         <g id="framePhoto"></g>
-      </g>
+      </g></g>
       <!-- stockings -->
-      <g transform="translate(410,300)"><path d="M-12 0 h24 v36 q0 10 10 12 q12 4 10 16 q-4 10 -24 6 q-20 -4 -20 -22z" fill="#c8102e"/><rect x="-15" y="0" width="30" height="10" rx="3" fill="#fbfbfb"/><text x="0" y="34" text-anchor="middle" font-family="Young Serif, Georgia, serif" font-weight="600" font-style="italic" font-size="16" fill="#f2c14e">E</text></g>
-      <g transform="translate(590,300)" id="stockF" class="egg"><g id="mouse" opacity="0"><circle cx="0" cy="-2" r="8" fill="#8ca197"/><circle cx="-7" cy="-9" r="4.5" fill="#a7bbb1"/><circle cx="7" cy="-9" r="4.5" fill="#a7bbb1"/><circle cx="-3" cy="-3" r="1.4" fill="#121f19"/><circle cx="3" cy="-3" r="1.4" fill="#121f19"/><circle cx="0" cy="1" r="1.6" fill="#f08aa0"/><path d="M-6 -10 Q2 -26 12 -16 Q4 -16 6 -10Z" fill="#c8102e"/><circle cx="12" cy="-16" r="2" fill="#fff"/></g><path d="M12 0 h-24 v36 q0 10 -10 12 q-12 4 -10 16 q4 10 24 6 q20 -4 20 -22z" fill="#2c6a50"/><rect x="-15" y="0" width="30" height="10" rx="3" fill="#fbfbfb"/><text x="0" y="34" text-anchor="middle" font-family="Young Serif, Georgia, serif" font-weight="600" font-style="italic" font-size="16" fill="#f2c14e">F</text></g>
+      <g transform="translate(410,300)"><path d="M-12 0 h24 v36 q0 10 10 12 q12 4 10 16 q-4 10 -24 6 q-20 -4 -20 -22z" fill="#c8102e"/><rect x="-15" y="0" width="30" height="10" rx="3" fill="#fbfbfb"/><text x="0" y="34" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-weight="700" font-weight="600" font-style="italic" font-size="16" fill="#f2c14e">E</text></g>
+      <g transform="translate(590,300)" id="stockF" class="egg"><g id="mouse" opacity="0"><circle cx="0" cy="-2" r="8" fill="#8ca197"/><circle cx="-7" cy="-9" r="4.5" fill="#a7bbb1"/><circle cx="7" cy="-9" r="4.5" fill="#a7bbb1"/><circle cx="-3" cy="-3" r="1.4" fill="#121f19"/><circle cx="3" cy="-3" r="1.4" fill="#121f19"/><circle cx="0" cy="1" r="1.6" fill="#f08aa0"/><path d="M-6 -10 Q2 -26 12 -16 Q4 -16 6 -10Z" fill="#c8102e"/><circle cx="12" cy="-16" r="2" fill="#fff"/></g><path d="M12 0 h-24 v36 q0 10 -10 12 q-12 4 -10 16 q4 10 24 6 q20 -4 20 -22z" fill="#2c6a50"/><rect x="-15" y="0" width="30" height="10" rx="3" fill="#fbfbfb"/><text x="0" y="34" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-weight="700" font-weight="600" font-style="italic" font-size="16" fill="#f2c14e">F</text></g>
     </g>
 
     <!-- tree -->
@@ -757,6 +780,7 @@ h1,h2,h3,.top .de,.xc-de,.panel h2,.giftcard h3,.tk-stubin b,.santaPop .say b,.e
   <button class="iconbtn door" id="goOut" hidden aria-label="Step outside" title="Step outside"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 11 L12 3 L21 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10 V20 H18.5 V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20 V14 H14 V20" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 5 V3 H18 V7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
   <button class="iconbtn door" id="goIn" hidden aria-label="Go back inside" title="Go back inside"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3 C14 7 18 9 18 14 A6 6 0 0 1 6 14 C6 11 8 9 9 7 C10 10 11 11 12 11 C12 8 11 6 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
   <div class="toast" id="toast"></div>
+  <div class="photoBox" id="photoBox" hidden role="dialog" aria-label="Photo"><figure><img id="photoBig" alt="Emma and Felix in front of a hot air balloon in Morocco"><figcaption>Morocco, October 2026 · tap to close</figcaption></figure></div>
   <div class="santaPop" id="santaPop" hidden>
     <div class="who"><svg viewBox="0 0 220 230" aria-hidden="true" class="ink">
       <path d="M20 230 Q24 150 110 146 Q196 150 200 230Z" fill="#c8102e"/>
@@ -992,11 +1016,10 @@ h1,h2,h3,.top .de,.xc-de,.panel h2,.giftcard h3,.tk-stubin b,.santaPop .say b,.e
     <div class="body">
       <div class="letter">
         <p>Dear Emma,</p>
-        <p>Four years. That's how long it had been since we last stood in the same room. Four years of messages, calls, time zones and "one day, maybe".</p>
-        <p>And then, this October, we got on a plane together for the very first time and flew to Morocco for the wedding. I still smile when I think about it. I'm so glad I found the courage to ask, and so grateful that you trusted me enough to say yes.</p>
-        <p>And my favourite moment of all: floating over the desert in that hot air balloon with you, the sun coming up, everything quiet and golden below us. I didn't want to land.</p>
-        <p>Since then I miss you more than I can fit into a letter. A little more every day.</p>
-        <p>So this Christmas I'm counting the sleeps until I'm in Toronto and can finally hug you again. I can't wait to see you.</p>
+        <p>It took us four years to see each other again. Four years is a very long time, but looking back, every single day of waiting was worth it.</p>
+        <p>Your cheerful way, your laugh and your energy have truly made my life richer.</p>
+        <p>I'm so incredibly happy that you trusted me and got on that plane to Lisbon, so we could fly on to Morocco together for the wedding. And floating over the desert with you in that hot air balloon is a moment I will never forget.</p>
+        <p>This Christmas I'm counting the sleeps until I'm in Toronto and can finally hug you again.</p>
         <p>Merry Christmas.</p>
         <p class="sign">Yours, Felix</p>
       </div>
@@ -1168,9 +1191,9 @@ function star8pts(cx,cy,R,r){let p=[];for(let i=0;i<16;i++){const a=Math.PI/8*i-
     reindeer(880,644,.8,{flip:true,graze:true,body:"#8a5a3a",delay:2.2});
   $("#edgePines").innerHTML = pine(-120,720,1.4)+pine(1130,720,1.4);
   // the elf parade
-  const B=`<g><rect x="-398" y="-158" width="182" height="34" rx="4" fill="#fff3e2"/><path d="M-398 -124 l10 10 l10 -10 M-236 -124 l10 10 l10 -10" fill="#c8102e"/>
-    <rect x="-398" y="-158" width="182" height="34" rx="4" fill="none" stroke="#c8102e" stroke-width="3"/>
-    <text x="-307" y="-136" text-anchor="middle" font-family="Young Serif, Georgia, serif" font-size="17" fill="#a2263a">Merry Christmas, Emma</text></g>`;
+  const B=`<g><rect x="-432" y="-160" width="250" height="38" rx="4" fill="#fff3e2"/><path d="M-432 -122 l10 10 l10 -10 M-202 -122 l10 10 l10 -10" fill="#c8102e"/>
+    <rect x="-432" y="-160" width="250" height="38" rx="4" fill="none" stroke="#c8102e" stroke-width="3"/>
+    <text x="-307" y="-135" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-weight="700" font-size="16" letter-spacing="1" fill="#a2263a">MERRY CHRISTMAS, EMMA</text></g>`;
   $("#paradeInner").innerHTML =
     elf(-560,0,1,{march:true,delay:.23,present:true,tunic:"#c8102e",hat:"#2f8a52",legs:"#2f8a52"})+
     elf(-480,0,1,{march:true,item:"cane",tunic:"#2f8a52"})+
@@ -1331,7 +1354,7 @@ function thud(){ const a=ac(); if(!a) return; const t=a.currentTime, o=a.createO
 /* ================= countdown / toast ================= */
 function fmtLeft(ms){ if(ms<=0) return "now"; const m=Math.floor(ms/60000), d=Math.floor(m/1440), h=Math.floor(m%1440/60), mm=m%60;
   return d>0?`in ${d} d ${h} h ${mm} min`:`in ${h} h ${mm} min`; }
-function tick(){ const left=new Date(CONFIG.unlockAtUTC)-Date.now(); $("#cdv").textContent = state.opened ? "opened ✓" : (left<=0 ? "now ✓" : fmtLeft(left)); }
+function tick(){ const left=new Date(CONFIG.unlockAtUTC)-Date.now(); $("#cdv").textContent = state.opened ? "opened ✓" : (left<=0 ? "now ✓" : fmtLeft(left)); $("#cd").classList.toggle("gone",state.opened); }
 setInterval(tick,15000);
 let toastT;
 function toast(html,ms=3200){ const t=$("#toast"); t.innerHTML=html; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),ms); }
@@ -1887,9 +1910,8 @@ egg("#fireHit",()=>{ document.querySelectorAll("#fireplace .flame").forEach(f=>f
   const r=$("#fireHit").getBoundingClientRect(); burstAt(r.left+r.width/2,r.top+r.height*.6,60,["#ffb347","#f2c14e","#ff8a3c","#fff3c4"],.7); crackle(); });
 // picture frame swings and ends up crooked (tap again to straighten)
 let crooked=false;
-egg("#frame",el=>{ fb(el,"50% 0%"); crooked=!crooked; const end=crooked?7:0;
-  el.animate([{transform:`rotate(${crooked?0:7}deg)`},{transform:"rotate(-12deg)"},{transform:"rotate(10deg)"},{transform:"rotate(-5deg)"},{transform:`rotate(${end}deg)`}],{duration:1400,easing:"ease-in-out",fill:"forwards"});
-  squeak(300,240,.35,"sawtooth",.03); });
+egg("#frame",el=>{ const box=$("#photoBox"); $("#photoBig").src=state.photos.us; box.hidden=false; box.animate([{opacity:0},{opacity:1}],{duration:300}); chime(); });
+$("#photoBox").addEventListener("click",()=>{ $("#photoBox").hidden=true; });
 // a mouse lives in Felix's stocking
 egg("#stockF",el=>{ const m=$("#mouse"); m.animate([{opacity:0,transform:"translateY(14px)"},{opacity:1,transform:"translateY(-10px)",offset:.2},{opacity:1,transform:"translateY(-10px)",offset:.8},{opacity:0,transform:"translateY(14px)"}],{duration:2200,easing:"ease-out"});
   setTimeout(()=>{squeak();setTimeout(squeak,160)},350); });
