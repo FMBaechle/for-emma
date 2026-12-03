@@ -429,6 +429,10 @@ body.portrait #app.inside:not(.outside) .pan{display:grid}
 body.portrait #int{touch-action:none}
 @media (max-width:400px){.cd-tiles span{min-width:48px}.cd-tiles b{font-size:21px}}
 
+/* v12 sauna ticket */
+.saunaT .tk-stub{background:var(--red)}
+.saunaT .tk-main::after{border-color:#f6c9cf}
+
 @media (prefers-reduced-motion: reduce){
   .aurora,.hop,.wave,.nod,.graze,.tail,.legF,.legB,.winsleigh{animation:none!important}
 }
@@ -858,7 +862,7 @@ body.portrait #int{touch-action:none}
 <div class="modal" id="m-pilates" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="pilTitle">
     <button class="close" data-close aria-label="Close">×</button>
-    <header><div class="eyebrow">Present 1 · for tonight</div><h2 id="pilTitle">Watch closely&hellip;</h2></header>
+    <header><div class="eyebrow">Present 1 · an adventure for two</div><h2 id="pilTitle">Watch closely&hellip;</h2></header>
     <div class="body">
       <div class="stage">
         <svg id="pil" viewBox="0 0 800 480" aria-label="Animation: the two of us doing reformer Pilates, and I fall off">
@@ -941,88 +945,95 @@ body.portrait #int{touch-action:none}
 </div>
 
 
-<!-- ============ Modal: Sushi ============ -->
-<div class="modal" id="m-sushi" hidden>
-  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="suTitle">
+<!-- ============ Modal: Saunoa ============ -->
+<div class="modal" id="m-sauna" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="saTitle">
     <button class="close" data-close aria-label="Close">×</button>
-    <header><div class="eyebrow">Present 2 · for tonight</div><h2 id="suTitle">Watch closely&hellip;</h2></header>
+    <header><div class="eyebrow">Present 2 · an adventure for two</div><h2 id="saTitle">Watch closely&hellip;</h2></header>
     <div class="body">
-      <div class="stage su-stage">
-        <svg id="sushi" viewBox="0 0 800 480" aria-label="Animation: the Japanese flag with snowy mountains, the lights dim, and three elves make sushi at a little counter">
+      <div class="stage sa-stage">
+        <svg id="sauna" viewBox="0 0 800 480" aria-label="Animation: a little floating sauna on Lake Ontario at dusk. Emma and Felix walk down the dock in bathrobes, warm up inside, then run out and jump into the icy lake.">
           <defs>
-            <radialGradient id="suCone" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".55"/><stop offset=".7" stop-color="#ffcf8a" stop-opacity=".12"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient>
-            <radialGradient id="suGlow"><stop offset="0" stop-color="#ffb37a" stop-opacity=".9"/><stop offset="1" stop-color="#ff7a4a" stop-opacity="0"/></radialGradient>
-            <linearGradient id="suWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c08c"/><stop offset="1" stop-color="#cfa16a"/></linearGradient>
-            <linearGradient id="suFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4b30"/><stop offset="1" stop-color="#5a3420"/></linearGradient>
-            <linearGradient id="suSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfaf3"/><stop offset="1" stop-color="#f4ede0"/></linearGradient>
+            <linearGradient id="saSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173d2e"/><stop offset=".62" stop-color="#2c6a50"/><stop offset=".9" stop-color="#e79aa6"/><stop offset="1" stop-color="#f6c9cf"/></linearGradient>
+            <linearGradient id="saLake" gradientUnits="userSpaceOnUse" x1="0" y1="262" x2="0" y2="480"><stop offset="0" stop-color="#3f7f73"/><stop offset="1" stop-color="#1f4d3a"/></linearGradient>
+            <radialGradient id="saWin"><stop offset="0" stop-color="#ffe3a0"/><stop offset="1" stop-color="#f2a64e"/></radialGradient>
+            <radialGradient id="saGlow"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".7"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+            <filter id="saHeadShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#182720" flood-opacity=".45"/></filter><clipPath id="saClipHead"><circle cx="0" cy="0" r="29"/></clipPath>
+            <pattern id="saPlank" width="18" height="20" patternUnits="userSpaceOnUse"><rect width="18" height="20" fill="#a8714c"/><rect x="16" width="2" height="20" fill="#7a4d33"/></pattern>
+            <pattern id="saWall" width="60" height="14" patternUnits="userSpaceOnUse"><rect width="60" height="14" fill="#c98a5a"/><path d="M0 13.5 H60" stroke="#9a6440" stroke-width="2"/></pattern>
           </defs>
-          <!-- 1) the flag with snowy mountains -->
-          <g id="suFlag">
-            <rect width="800" height="480" fill="url(#suSky)"/>
-            <path d="M0 40 Q200 20 400 40 T800 40" stroke="#efe6d6" stroke-width="30" fill="none" opacity=".6"><animate attributeName="d" dur="5s" repeatCount="indefinite" values="M0 40 Q200 20 400 40 T800 40;M0 46 Q200 60 400 40 T800 34;M0 40 Q200 20 400 40 T800 40"/></path>
-            <circle id="suSun" cx="400" cy="190" r="108" fill="#bc002d"/>
-            <path d="M-40 480 L120 330 L170 360 L250 300 L420 480Z" fill="#4c846a"/>
-            <path d="M120 330 L170 360 L196 340 L250 300 L232 336 L206 330 L176 372 L150 346Z" fill="#f9faf9"/>
-            <path d="M420 480 L590 310 L640 340 L700 296 L860 480Z" fill="#447961"/>
-            <path d="M590 310 L640 340 L700 296 L716 330 L690 322 L660 352 L630 334 L604 340Z" fill="#f9faf9"/>
-            <path d="M170 480 L352 280 Q360 272 372 272 L428 272 Q440 272 448 280 L630 480Z" fill="#599e7e"/>
-            <path d="M352 280 Q360 272 372 272 L428 272 Q440 272 448 280 L498 334 L478 326 L462 344 L440 322 L418 346 L398 320 L378 342 L360 322 L336 340 L318 324 L302 334Z" fill="#fdfdfd"/>
-            <path d="M0 440 Q200 420 400 436 T800 430 V480 H0Z" fill="#f1f2f0"/>
-            <g id="suFlakes" fill="#fff"></g>
+          <!-- sky, sun, skyline -->
+          <rect width="800" height="480" fill="url(#saSky)"/>
+          <g id="saStars" fill="#fff"></g>
+          <circle cx="240" cy="262" r="46" fill="#fff3e2" opacity=".9"/>
+          <g fill="#14281f" opacity=".85">
+            <rect x="520" y="226" width="22" height="36"/><rect x="546" y="210" width="18" height="52"/><rect x="568" y="232" width="26" height="30"/>
+            <path d="M603 262 L606 150 L608 132 L610 92 L612 132 L614 150 L617 262Z"/><ellipse cx="610" cy="160" rx="10" ry="5"/><ellipse cx="610" cy="134" rx="4.5" ry="3"/>
+            <rect x="624" y="200" width="20" height="62"/><rect x="648" y="222" width="30" height="40"/><rect x="682" y="190" width="16" height="72"/><rect x="702" y="230" width="34" height="32"/><rect x="740" y="214" width="22" height="48"/>
           </g>
-          <!-- 2) lights dim -->
-          <rect id="suDim" width="800" height="480" fill="#0c1e16" opacity="0"/>
-          <!-- 3) lantern + light cone -->
-          <g id="suLamp" opacity="0">
-            <path d="M180 470 L330 140 L470 140 L620 470Z" fill="url(#suCone)"/>
-            <path d="M400 0 V96" stroke="#2a1a14" stroke-width="2"/>
-            <circle cx="400" cy="128" r="70" fill="url(#suGlow)" opacity=".7"/>
-            <rect x="384" y="94" width="32" height="8" rx="2" fill="#2a1a14"/>
-            <ellipse cx="400" cy="128" rx="30" ry="28" fill="#d8323c"/>
-            <path d="M372 116 Q400 112 428 116 M370 128 Q400 124 430 128 M372 140 Q400 136 428 140" stroke="#a51f2a" stroke-width="1.6" fill="none"/>
-            <rect x="386" y="154" width="28" height="7" rx="2" fill="#2a1a14"/>
-            <path d="M400 161 v12" stroke="#f2c14e" stroke-width="2"/>
+          <circle cx="610" cy="90" r="2.2" fill="#e8364f" class="tw"/>
+          <!-- lake -->
+          <rect x="0" y="262" width="800" height="218" fill="url(#saLake)"/>
+          <path d="M150 268 h180 M300 278 h120 M560 272 h140 M420 290 h90 M90 300 h110 M620 300 h100" stroke="#f6c9cf" stroke-width="2" opacity=".35"/>
+          <g fill="#f4f1ea" opacity=".9"><path d="M60 330 l40 -6 l30 8 l-24 8 l-42 -2z"/><path d="M640 352 l34 -5 l22 7 l-20 6 l-34 -1z"/><path d="M720 318 l26 -3 l16 5 l-18 4z"/></g>
+          <!-- the floating sauna -->
+          <g id="saHut">
+            <circle cx="445" cy="320" r="120" fill="url(#saGlow)" id="saHalo" opacity=".5"/>
+            <rect x="330" y="372" width="236" height="22" rx="4" fill="#3b3b47"/>
+            <rect x="330" y="368" width="236" height="8" fill="url(#saPlank)"/>
+            <rect x="356" y="272" width="166" height="96" fill="url(#saWall)"/>
+            <path d="M342 276 L439 214 L536 276 L522 280 L439 228 L356 280Z" fill="#1f4d3a"/>
+            <path d="M338 274 L439 208 L540 274 Q542 282 534 281 Q528 274 520 280 L439 226 L358 280 Q350 284 344 280 Q336 280 338 274Z" fill="#f4f1ea"/>
+            <rect x="494" y="214" width="16" height="40" fill="#3b3b47"/><rect x="490" y="208" width="24" height="8" rx="2" fill="#f4f1ea"/>
+            <g id="saSmoke"></g>
+            <circle cx="470" cy="312" r="20" fill="#7a4d33"/><circle id="saWinC" cx="470" cy="312" r="15" fill="url(#saWin)"/>
+            <path d="M470 297 V327 M455 312 H485" stroke="#7a4d33" stroke-width="3"/>
+            <rect x="370" y="296" width="44" height="72" rx="4" fill="#5e3c28"/>
+            <rect id="saDoor" x="372" y="298" width="40" height="70" rx="3" fill="#8b5a3c"/>
+            <rect x="380" y="306" width="24" height="18" rx="3" fill="url(#saWin)" id="saDoorWin"/>
+            <circle cx="406" cy="336" r="2.6" fill="#f2c14e"/>
+            <rect x="420" y="250" width="40" height="14" rx="3" fill="#c8102e"/>
+            <text x="440" y="261" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-weight="700" font-size="10" letter-spacing="1.5" fill="#fff">SAUNA</text>
+            <path d="M552 368 v40 M566 368 v40 M552 382 h14 M552 396 h14" stroke="#c9c9d6" stroke-width="3"/>
           </g>
-          <!-- 4) the counter, the elves, the sushi -->
-          <g id="suScene" opacity="0">
-            <g id="suElves"></g>
-            <rect x="140" y="330" width="520" height="22" rx="4" fill="url(#suWood)"/>
-            <rect x="150" y="352" width="500" height="128" fill="url(#suFront)"/>
-            <path d="M150 380 H650 M150 412 H650 M150 444 H650" stroke="#4a2a18" stroke-width="2" opacity=".5"/>
-            <g fill="#f3e7d6" opacity=".9"><rect x="186" y="362" width="60" height="96" rx="3" fill="none" stroke="#f3e7d6" stroke-width="3"/><rect x="554" y="362" width="60" height="96" rx="3" fill="none" stroke="#f3e7d6" stroke-width="3"/></g>
-            <g id="noren"><path d="M300 352 h200 v34 h-200z" fill="#2c6c4e"/><path d="M350 352 v34 M400 352 v34 M450 352 v34" stroke="#0c1e16" stroke-width="3"/><circle cx="400" cy="369" r="8" fill="#f9faf9"/></g>
-            <!-- mat + roll (left) -->
-            <g id="suMat"><path d="M196 326 L284 326 L294 336 L186 336Z" fill="#c9a86a"/><path d="M200 326 L192 336 M212 326 L206 336 M224 326 L220 336 M236 326 L234 336 M248 326 L248 336 M260 326 L262 336 M272 326 L276 336" stroke="#a88648" stroke-width="1.4"/></g>
-            <g id="suNori"><rect x="204" y="318" width="74" height="10" rx="2" fill="#24351f"/><rect x="208" y="316" width="66" height="6" rx="3" fill="#fbfbf6"/></g>
-            <g id="suRoll" opacity="0"><rect x="206" y="306" width="70" height="22" rx="11" fill="#24351f"/><ellipse cx="276" cy="317" rx="7" ry="11" fill="#fbfbf6"/><circle cx="276" cy="317" r="4" fill="#f08a5d"/></g>
-            <!-- board + slices (middle) -->
-            <rect x="342" y="320" width="122" height="12" rx="3" fill="#f0d9b0"/><rect x="342" y="330" width="122" height="4" fill="#c9a476"/>
-            <g id="suLog"><rect x="352" y="300" width="96" height="22" rx="11" fill="#24351f"/></g>
-            <g id="suSlices"></g>
-            <!-- geta + nigiri (right) -->
-            <rect x="500" y="318" width="118" height="10" rx="2" fill="#d8b27c"/><rect x="510" y="328" width="10" height="6" fill="#a8824e"/><rect x="598" y="328" width="10" height="6" fill="#a8824e"/>
-            <g id="suNigiri"></g>
-            <!-- soy, ginger, chopsticks -->
-            <ellipse cx="174" cy="334" rx="16" ry="5" fill="#f9faf9"/><ellipse cx="174" cy="333" rx="11" ry="3" fill="#3a1a10"/>
-            <path d="M626 338 L664 326 M630 341 L667 331" stroke="#a8824e" stroke-width="3" stroke-linecap="round"/>
-            <path d="M478 318 q4 -8 10 -2 q4 -8 10 0 q-10 6 -20 2z" fill="#f6b8b0"/><circle cx="470" cy="320" r="5" fill="#8cbf5a"/>
+          <!-- dock -->
+          <rect x="-10" y="368" width="346" height="12" fill="url(#saPlank)"/>
+          <path d="M40 380 v34 M150 380 v34 M260 380 v34" stroke="#5e3c28" stroke-width="8"/>
+          <path d="M-10 380 H336" stroke="#5e3c28" stroke-width="2"/>
+          <!-- people -->
+          <g id="saPeople"></g>
+          <!-- lake surface in front of swimmers -->
+          <path id="saFront" d="M520 404 Q600 398 680 404 T840 404 V480 H520Z" fill="url(#saLake)"/>
+          <path d="M540 414 h60 M630 420 h70 M560 440 h50 M660 446 h80" stroke="#cfe8de" stroke-width="2" opacity=".5"/>
+          <g id="saSplash"></g>
+          <!-- snow -->
+          <g id="saFlakes" fill="#fff"></g>
+          <!-- thermometer -->
+          <g id="saThermo" opacity="0" transform="translate(236 160) scale(.85)">
+            <rect x="-24" y="-14" width="48" height="160" rx="24" fill="#fff"/>
+            <rect x="-6" y="0" width="12" height="104" rx="6" fill="#eef2ee"/>
+            <rect id="saMerc" x="-6" y="80" width="12" height="44" rx="6" fill="#c8102e"/>
+            <circle cx="0" cy="124" r="13" fill="#c8102e"/>
+            <path d="M8 14 h6 M8 34 h6 M8 54 h6 M8 74 h6 M8 94 h6" stroke="#9aa0ad" stroke-width="2"/>
+            <text id="saTemp" x="0" y="-22" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-weight="700" font-size="20" fill="#fff">20°</text>
           </g>
-          <g id="suSpark"></g>
-          <g id="suBub1" opacity="0"><rect x="300" y="150" width="200" height="44" rx="22" fill="#fff"/><path d="M394 192 l8 16 l10 -16z" fill="#fff"/><text x="400" y="180" text-anchor="middle" font-family="Caveat, cursive" font-size="26" fill="#14281f">Irasshaimase!</text></g>
-          <g id="suBub2" opacity="0"><rect x="320" y="150" width="160" height="44" rx="22" fill="#fff"/><path d="M394 192 l8 16 l10 -16z" fill="#fff"/><text x="400" y="180" text-anchor="middle" font-family="Caveat, cursive" font-size="28" fill="#14281f">Ta-da!</text></g>
+          <!-- speech bubbles -->
+          <g id="saBub1" opacity="0"><rect x="330" y="150" width="170" height="40" rx="20" fill="#fff"/><path d="M410 188 l8 16 l10 -16z" fill="#fff"/><text x="415" y="177" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-weight="700" font-size="17" fill="#c8102e">HOT HOT HOT!</text></g>
+          <g id="saBub2" opacity="0"><rect x="530" y="236" width="140" height="40" rx="20" fill="#fff"/><path d="M630 274 l6 14 l10 -14z" fill="#fff"/><text x="600" y="263" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-weight="700" font-size="18" fill="#1f4d3a">BRRRRR!</text></g>
+          <g id="saBub3" opacity="0"><rect x="430" y="236" width="130" height="40" rx="20" fill="#fff"/><path d="M540 274 l14 16 l2 -16z" fill="#fff"/><text x="495" y="263" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-weight="700" font-size="18" fill="#c8102e">AGAIN!</text></g>
         </svg>
-        <div class="giftcard ticket invite" id="suCard" role="group" aria-label="Your present: an invitation to a sushi-making class in Toronto">
+        <div class="giftcard ticket saunaT" id="saCard" role="group" aria-label="Your present: a ticket for two to Saunoa, the floating sauna and cold plunge on the Toronto waterfront">
           <div class="tk-main">
-            <div class="tk-top"><span>An invitation</span><span>Christmas 2026</span></div>
-            <h3>Sushi Class</h3>
-            <div class="tk-at">for two · <b>Toronto</b></div>
-            <dl class="tk-f"><div><dt>When</dt><dd>You choose</dd></div><div><dt>Chef</dt><dd>Us, roughly</dd></div><div><dt>Bring</dt><dd>Your appetite</dd></div></dl>
-            <div class="hand">I'll leave the knife work to the elves.</div>
+            <div class="tk-top"><span>Admit two</span><span>Christmas 2026</span></div>
+            <h3>Sauna &amp; Cold Plunge</h3>
+            <div class="tk-at">at <b>Saunoa</b> · Toronto waterfront</div>
+            <dl class="tk-f"><div><dt>Date</dt><dd>You choose</dd></div><div><dt>Valid</dt><dd>One time only</dd></div><div><dt>Bring</dt><dd>Toque &amp; courage</dd></div></dl>
+            <div class="hand">I'll jump in first. Probably.</div>
           </div>
           <div class="tk-stub"><div class="tk-stubin"><span>E &amp; F</span><b>No. 2512</b></div></div>
         </div>
       </div>
-      <div class="row"><button class="btn" id="suReplay">Play again</button></div>
+      <div class="row"><button class="btn" id="saReplay">Play again</button></div>
     </div>
   </div>
 </div>
@@ -1469,7 +1480,7 @@ function stepInside(){
   if(camBusy||state.inside||story.running) return; $("#goIn").hidden=true; $("#app").classList.remove("outside"); whoosh();
   camRun(0,1,1500,()=>{ state.inside=true; $("#app").classList.add("inside");
     setTimeout(()=>{ cam.active=false; if(state.inside) ext.setAttribute("viewBox",VB.ext.join(" ")); },1300);
-    $("#sub").textContent= state.opened ? "Two for tonight, one for when I'm with you." : "It's for you. It's getting brighter…"; $("#goOut").hidden=false; if(!state.opened && $("#bigGift").classList.contains("grow")) $("#hint").classList.add("show"); });
+    $("#sub").textContent= state.opened ? "Two adventures for us, and one surprise." : "It's for you. It's getting brighter…"; $("#goOut").hidden=false; if(!state.opened && $("#bigGift").classList.contains("grow")) $("#hint").classList.add("show"); });
 }
 function goInside(skipped){
   cancelAnimationFrame(story.raf); story.running=false;
@@ -1512,7 +1523,7 @@ $("#skip").onclick=()=>{ $("#flash").classList.add("on"); setTimeout(()=>goInsid
 /* ================= small gifts (after opening) ================= */
 const GIFTS=[
   {id:"pilates", x:432,y:650, w:60,h:48, box:"#f08aa0", rib:"#fff3c4", tag:"no. 1", modal:"m-pilates"},
-  {id:"sushi",   x:555,y:664, w:58,h:44, box:"#f8f3ea", rib:"#bc002d", tag:"no. 2", modal:"m-sushi", dot:true},
+  {id:"sauna",   x:555,y:664, w:58,h:44, box:"#f4f1ea", rib:"#c8102e", tag:"no. 2", modal:"m-sauna"},
   {id:"p1",      x:680,y:624, w:64,h:54, box:"#296348", rib:"#f2c14e", tag:"no. 3", person:true},
   {id:"letter",  x:782,y:662, w:54,h:36, box:"#fff3e2", rib:"#c8102e", tag:"a letter", modal:"m-letter", env:true},
 ];
@@ -1570,7 +1581,7 @@ function tryOpenBig(){
   big.classList.add("shake"); const a=ac(); if(a){bell(N.D5,a.currentTime,.6,.08);bell(N.D5,a.currentTime+.25,.6,.08);}
   setTimeout(()=>{ big.classList.remove("shake"); big.classList.add("open"); chime(); const r=$("#bigBody").getBoundingClientRect(); burstAt(r.left+r.width/2, r.top+r.height/2); },1000);
   setTimeout(revealSmallGifts,1700);
-  setTimeout(()=>{ big.style.display="none"; if(VB.int[2]<1000) setIntX(385,true); $("#sub").textContent="Two for tonight, one for when I'm with you."; $("#hint").textContent="Start with the pink one"; $("#hint").classList.add("show"); },2900);
+  setTimeout(()=>{ big.style.display="none"; if(VB.int[2]<1000) setIntX(385,true); $("#sub").textContent="Two adventures for us, and one surprise."; $("#hint").textContent="Start with the pink one"; $("#hint").classList.add("show"); },2900);
 }
 big.addEventListener("click",tryOpenBig);
 big.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tryOpenBig()}});
@@ -1589,7 +1600,7 @@ $("#santaOk").onclick=hideSanta;
 /* ================= modals ================= */
 let openModal=null;
 function showModal(id){ const m=$("#"+id); m.hidden=false; openModal=m; m.querySelector(".close").focus(); }
-function closeModal(){ if(!openModal) return; openModal.hidden=true; if(openModal.id==="m-pilates") pil.stop(); if(openModal.id==="m-sushi") sushi.stop(); openModal=null; }
+function closeModal(){ if(!openModal) return; openModal.hidden=true; if(openModal.id==="m-pilates") pil.stop(); if(openModal.id==="m-sauna") sauna.stop(); openModal=null; }
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeModal);
 document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{ if(e.target===m) closeModal(); }));
 addEventListener("keydown",e=>{ if(e.key==="Escape") closeModal(); });
@@ -1597,12 +1608,12 @@ function openGift(g){
   $("#hint").classList.remove("show");
   if(g.person){
     const el=document.querySelector(`.gift[data-id="${g.id}"] .lift`); if(el) el.animate([{transform:"translateY(0)"},{transform:"translateY(-10px) rotate(-4deg)"},{transform:"translateY(0) rotate(3deg)"},{transform:"none"}],{duration:500});
-    toast(`<b>This one comes with me</b>I'll give it to you in person, in Toronto. It's worth the wait, I promise.`,4200);
+    toast(`<b>Not yet!</b>This one stays a secret. I'll bring it with me to Toronto and give it to you in person.`,4400);
     markDone(g.id); return;
   }
   showModal(g.modal); markDone(g.id);
   if(g.id==="pilates") pil.play();
-  if(g.id==="sushi") sushi.play();
+  if(g.id==="sauna") sauna.play();
 }
 
 /* ================= faces (placeholder or photo) ================= */
@@ -1804,100 +1815,125 @@ const pil={
   }
 };
 $("#pilReplay").onclick=()=>pil.play();
-/* ================= Sushi night (present 2) ================= */
-function chefElf(id,o){
-  const coat=o.coat, skin="#f3cdb0";
-  const arm=(side)=>{ const sx=side*15;
-    return `<g id="${id}${side<0?"L":"R"}"><path d="M${sx} -50 q${side*10} 22 ${side*6} 44" stroke="${coat}" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="${sx+side*6}" cy="-6" r="5.5" fill="${skin}"/></g>`; };
-  return `<g id="${id}"><g class="${id}b">
-    <path d="M-22 0 L-17 -56 Q0 -64 17 -56 L22 0Z" fill="${coat}"/>
-    <path d="M-8 -60 L4 0 M8 -60 L-4 0" stroke="#f9faf9" stroke-width="5" opacity=".95"/>
-    <path d="M-20 -14 h40" stroke="#f9faf9" stroke-width="3" stroke-dasharray="4 4" opacity=".7"/>
-    ${arm(-1)}${arm(1)}
-    <path d="M-15 -78 l-11 -9 l8 15z M15 -78 l11 -9 l-8 15z" fill="#f0bf9f"/>
-    <circle cx="0" cy="-76" r="15" fill="${skin}"/>
-    <path d="M-15 -80 Q-14 -94 0 -94 Q14 -94 15 -80 Q8 -88 0 -86 Q-8 -88 -15 -80Z" fill="${o.hair}"/>
-    <rect x="-16" y="-87" width="32" height="7" rx="3" fill="#f7f7f4"/><circle cx="0" cy="-83.5" r="2.8" fill="#bc002d"/>
-    <path d="M15 -84 l9 -6 l1 8z M15 -84 l10 2 l-6 6z" fill="#f7f7f4"/>
-    <circle cx="-5" cy="-76" r="1.9" fill="#14281f"/><circle cx="5" cy="-76" r="1.9" fill="#14281f"/>
-    <path class="${id}m" d="M-5 -69 q5 4 10 0" stroke="#b3122b" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-    <circle cx="-9" cy="-71" r="2.6" fill="#f19aa0" opacity=".6"/><circle cx="9" cy="-71" r="2.6" fill="#f19aa0" opacity=".6"/>
+/* ================= Saunoa: floating sauna + cold plunge (present 2) ================= */
+const saFace=(who,m)=>faceSVG(who,m).replace(/#headShadow/g,"#saHeadShadow").replace(/#clipHead/g,"#saClipHead");
+function bather(id,who,o){
+  const skin = who==="emma" ? "#f3cdb0" : "#eec19f";
+  const suit = who==="emma"
+    ? `<path d="M-12 -40 Q0 -35 12 -40 L14 -12 Q0 -6 -14 -12Z" fill="${o.suit}"/><path d="M-9 -40 L-6 -48 M9 -40 L6 -48" stroke="${o.suit}" stroke-width="2.4"/>`
+    : `<rect x="-15" y="-19" width="30" height="12" rx="3" fill="${o.suit}"/><path d="M-15 -14 h30" stroke="#fff" stroke-width="1.6" opacity=".7"/>`;
+  return `<g id="${id}"><g id="${id}b">
+    <g id="${id}suit" opacity="0">
+      <rect x="-11" y="-14" width="8" height="12" rx="3" fill="${skin}"/><rect x="3" y="-14" width="8" height="12" rx="3" fill="${skin}"/>
+      <path d="M-14 -50 Q0 -54 14 -50 L15 -12 Q0 -8 -15 -12Z" fill="${skin}"/>${suit}
+      <path d="M-14 -47 q-9 12 -8 26 M14 -47 q9 12 8 26" stroke="${skin}" stroke-width="7" stroke-linecap="round" fill="none"/>
+    </g>
+    <g id="${id}robe">
+      <path d="M-15 -50 Q0 -54 15 -50 L21 -6 Q0 -1 -21 -6Z" fill="${o.robe}"/>
+      <path d="M-8 -50 L0 -33 L8 -50" stroke="#fff" stroke-width="3" fill="none" opacity=".9"/>
+      <rect x="-18" y="-30" width="36" height="5" rx="2" fill="${o.belt}"/><path d="M4 -26 l4 12 M8 -26 l-1 12" stroke="${o.belt}" stroke-width="3"/>
+      <path d="M-15 -48 q-9 13 -7 27 M15 -48 q9 13 7 27" stroke="${o.robe}" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <circle cx="-22" cy="-19" r="4" fill="${skin}"/><circle cx="22" cy="-19" r="4" fill="${skin}"/>
+    </g>
+    <ellipse id="${id}fL" cx="-7" cy="-2" rx="6.5" ry="3" fill="${skin}"/><ellipse id="${id}fR" cx="7" cy="-2" rx="6.5" ry="3" fill="${skin}"/>
+    <g transform="translate(0,-66) scale(.6)">
+      <g id="${id}face">${saFace(who,"smile")}</g>
+      <path d="M-35 -36 Q-37 -82 0 -84 Q37 -82 35 -36Z" fill="${o.toque}"/>
+      <path d="M-24 -50 l8 -10 l8 10 l8 -10 l8 10 l8 -10 l8 10" stroke="#fff" stroke-width="3" fill="none" opacity=".9"/>
+      <rect x="-39" y="-44" width="78" height="15" rx="7.5" fill="#fff"/>
+      <circle cy="-88" r="12" fill="#fff"/>
+    </g>
   </g></g>`;
 }
-const sushi={
+const sauna={
   raf:0,t0:0,built:false,flags:{},
-  ELVES:[{id:"seA",x:240,from:-240,coat:"#2c6c4e",hair:"#3a2a22"},{id:"seB",x:403,from:-430,coat:"#b23a48",hair:"#2a1d18"},{id:"seC",x:560,from:300,coat:"#2f6b55",hair:"#4a3326"}],
+  P:[{id:"saE",who:"emma",robe:"#f6c9cf",belt:"#c8102e",suit:"#c8102e",toque:"#c8102e",walk:[60,384],enter:3.5,run:[384,540],jump:[8.1,588]},
+     {id:"saF",who:"felix",robe:"#f4f1ea",belt:"#1f4d3a",suit:"#1f4d3a",toque:"#2c6a50",walk:[0,352],enter:3.8,run:[400,548],jump:[8.45,640]}],
   build(){
-    $("#suElves").innerHTML=this.ELVES.map(e=>`<g id="${e.id}w" transform="translate(${e.x},334) scale(1.3)">${chefElf(e.id,e)}</g>`).join("");
-    let f=""; for(let i=0;i<40;i++) f+=`<circle cx="${rnd(0,800).toFixed(0)}" cy="${rnd(-20,480).toFixed(0)}" r="${rnd(1.2,3.2).toFixed(1)}" opacity="${rnd(.5,.95).toFixed(2)}"/>`;
-    $("#suFlakes").innerHTML=f; this.flakes=[...$("#suFlakes").children].map(c=>({c,x:+c.getAttribute("cx"),y:+c.getAttribute("cy"),v:rnd(18,40),p:rnd(0,6)}));
+    $("#saPeople").innerHTML=this.P.map(p=>bather(p.id,p.who,p)).join("");
+    let f=""; for(let i=0;i<46;i++) f+=`<circle cx="${rnd(0,800).toFixed(0)}" cy="${rnd(-20,480).toFixed(0)}" r="${rnd(1.1,3).toFixed(1)}" opacity="${rnd(.5,.95).toFixed(2)}"/>`;
+    $("#saFlakes").innerHTML=f; this.flakes=[...$("#saFlakes").children].map(c=>({c,x:+c.getAttribute("cx"),y:+c.getAttribute("cy"),v:rnd(16,36),p:rnd(0,6)}));
+    let st=""; for(let i=0;i<26;i++) st+=`<circle class="tw" cx="${rnd(0,800).toFixed(0)}" cy="${rnd(0,170).toFixed(0)}" r="${rnd(.6,1.6).toFixed(1)}" style="animation-delay:${rnd(0,3).toFixed(1)}s"/>`;
+    $("#saStars").innerHTML=st;
+    let sm=""; for(let i=0;i<5;i++) sm+=`<circle r="9" fill="#f4f1ea" opacity="0"/>`; $("#saSmoke").innerHTML=sm; this.smoke=[...$("#saSmoke").children];
     this.built=true;
   },
   play(){
-    if(!this.built) this.build();
+    if(!this.built) this.build(); else $("#saFface").innerHTML=saFace("felix","smile");
     cancelAnimationFrame(this.raf); this.t0=performance.now(); this.flags={}; this.over=false;
-    $("#suCard").classList.remove("show"); hideTitle("#suTitle"); $("#suSlices").innerHTML=""; $("#suNigiri").innerHTML=""; $("#suSpark").innerHTML="";
+    $("#saCard").classList.remove("show"); hideTitle("#saTitle"); $("#saSplash").innerHTML="";
+    this.P.forEach(p=>{ $("#"+p.id+"suit").setAttribute("opacity",0); $("#"+p.id+"robe").setAttribute("opacity",1); });
     const step=now=>{ this.frame((now-this.t0)/1000); if(!this.over) this.raf=requestAnimationFrame(step); };
     this.raf=requestAnimationFrame(step);
   },
   stop(){ cancelAnimationFrame(this.raf); },
-  arm(id,side,deg){ const el=$("#"+id+(side<0?"L":"R")); if(el) el.setAttribute("transform",`rotate(${deg.toFixed(1)} ${side*15} -50)`); },
+  place(p,x,y,rot=0,vis=1){ const g=$("#"+p.id); g.setAttribute("transform",`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(1.15)`); g.setAttribute("opacity",vis); },
+  feet(p,ph){ $("#"+p.id+"fL").setAttribute("transform",`translate(${(Math.sin(ph)*4).toFixed(1)},${(Math.min(0,Math.cos(ph))*3).toFixed(1)})`);
+              $("#"+p.id+"fR").setAttribute("transform",`translate(${(-Math.sin(ph)*4).toFixed(1)},${(Math.min(0,-Math.cos(ph))*3).toFixed(1)})`); },
+  splash(x){ const g=document.createElementNS(NS,"g"); let s="";
+    for(let i=0;i<14;i++){ const a=-Math.PI*(.1+.8*i/13), r=rnd(26,58); s+=`<circle cx="${x}" cy="404" r="${rnd(2.5,5).toFixed(1)}" fill="#fff" data-dx="${(Math.cos(a)*r).toFixed(1)}" data-dy="${(Math.sin(a)*r).toFixed(1)}"/>`; }
+    s+=`<ellipse cx="${x}" cy="406" rx="10" ry="3" fill="none" stroke="#fff" stroke-width="3"/>`;
+    g.innerHTML=s; $("#saSplash").appendChild(g);
+    [...g.querySelectorAll("circle")].forEach(c=>c.animate([{transform:"translate(0,0)",opacity:1},{transform:`translate(${c.dataset.dx}px,${c.dataset.dy}px)`,opacity:1,offset:.5},{transform:`translate(${c.dataset.dx*1.4}px,${(+c.dataset.dy*-.2)}px)`,opacity:0}],{duration:900,easing:"ease-out",fill:"forwards"}));
+    const e=g.querySelector("ellipse"); e.style.transformBox="fill-box"; e.style.transformOrigin="center";
+    e.animate([{transform:"scale(1)",opacity:1},{transform:"scale(6,4)",opacity:0}],{duration:1400,easing:"ease-out",fill:"forwards"});
+    const a=ac(); if(a){ thud(); crackle(); } },
   frame(t){
     const F=this.flags, a=ac();
-    // snow over the flag (keeps falling, gets hidden by the dimmer)
-    if(t<5) this.flakes.forEach(k=>{ let y=(k.y+t*k.v)%500-10; k.c.setAttribute("cy",y.toFixed(1)); k.c.setAttribute("cx",(k.x+Math.sin(t+k.p)*8).toFixed(1)); });
-    $("#suSun").setAttribute("r",(108+Math.sin(t*2)*2).toFixed(1));
-    // dim the lights
-    $("#suDim").setAttribute("opacity",(clamp((t-2.6)/1)*.86).toFixed(3));
-    if(t>2.6 && !F.dim){ F.dim=1; if(a){ bell(220,a.currentTime,.3,.06); } }
-    // lantern flickers on
-    const lamp = t<3.7?0 : t<3.8?1 : t<3.9?.2 : t<4.0?1 : 1;
-    $("#suLamp").setAttribute("opacity",lamp);
-    if(t>3.7 && !F.lamp){ F.lamp=1; if(a){ bell(N.E5,a.currentTime,.5,.06); } }
-    // counter fades in, elves slide in
-    $("#suScene").setAttribute("opacity",clamp((t-3.9)/.5).toFixed(2));
-    this.ELVES.forEach((e,i)=>{ const k=easeOut(clamp((t-4.2-i*.25)/1)); const x=lerp(e.x+e.from,e.x,k); const hop=k<1?Math.abs(Math.sin(t*10))*-6:0;
-      $("#"+e.id+"w").setAttribute("transform",`translate(${x.toFixed(1)},${(334+hop).toFixed(1)}) scale(1.3)`); });
-    $("#suBub1").setAttribute("opacity",(clamp((t-5.6)*4)*clamp((7.2-t)*4)).toFixed(2));
-    if(t>5.6 && !F.hi){ F.hi=1; if(a){ [N.E5,N.D5,N.B4].forEach((f,i)=>bell(f,a.currentTime+i*.12,.5,.07)); } }
-    // left elf rolls the maki
-    const rk=clamp((t-6.4)/1.6);
-    this.arm("seA",-1, t>6.4&&t<8.2 ? 18+Math.sin(t*9)*14 : 0); this.arm("seA",1, t>6.4&&t<8.2 ? -18-Math.sin(t*9)*14 : 0);
-    $("#suNori").setAttribute("opacity",(1-rk).toFixed(2)); $("#suRoll").setAttribute("opacity",rk>.6?1:0);
-    if(t>8 && !F.roll){ F.roll=1; sparkleAt(this,241,300); if(a) bell(N.G4*2,a.currentTime,.6,.06); }
-    // middle elf slices
-    const chops=6, c0=7.0, cd=.38;
-    let knife=0; for(let i=0;i<chops;i++){ const ts=c0+i*cd; if(t>ts && t<ts+cd){ const p=(t-ts)/cd; knife=Math.sin(p*Math.PI)*-38; } if(t>ts+cd*.6 && !F["c"+i]){ F["c"+i]=1; this.addSlice(i); if(a) bell(1900+i*60,a.currentTime,.06,.05); } }
-    this.arm("seB",1, knife-6); this.arm("seB",-1, t>c0&&t<c0+chops*cd ? 14 : 0);
-    $("#suLog").setAttribute("opacity", t>c0+chops*cd*.6 ? 0 : 1);
-    // right elf lays out nigiri
-    const NG=[["#f08a5d","#ffd2bd"],["#c8323c","#e8707a"],["#f5c84a",null],["#f08a5d","#ffd2bd"]];
-    NG.forEach((n,i)=>{ const ts=7.4+i*.6; if(t>ts && !F["n"+i]){ F["n"+i]=1; this.addNigiri(i,n); if(a) bell([N.D5,N.E5,N.G4*2,N.A4*2][i],a.currentTime,.4,.06); } });
-    const nPh=((t-7.4)%.6)/.6; this.arm("seC",-1, t>7.4&&t<9.8 ? -10+Math.sin(nPh*Math.PI)*-28 : 0); this.arm("seC",1, 0);
-    // ta-da
-    const tada=t>10.2&&t<11.6;
-    if(tada){ ["seA","seB","seC"].forEach(id=>{ this.arm(id,-1,120); this.arm(id,1,-120); }); }
-    else if(t>11.6){ ["seA","seB","seC"].forEach(id=>{ this.arm(id,-1,0); this.arm(id,1,0); }); }
-    $("#suBub2").setAttribute("opacity",(clamp((t-10.2)*4)*clamp((11.8-t)*4)).toFixed(2));
-    if(t>10.2 && !F.tada){ F.tada=1; chime(); [[240,280],[403,270],[560,280]].forEach(([x,y])=>sparkleAt(this,x,y)); }
-    if(t>11.4 && !F.card){ F.card=1; revealTitle("#suTitle","Sushi night"); showCard("#suCard"); }
-    if(t>12.5) this.over=true;
-  },
-  addSlice(i){ const x=362+i*15; $("#suSlices").insertAdjacentHTML("beforeend",`<g transform="translate(${x},312)"><ellipse cx="0" cy="0" rx="6.5" ry="11" fill="#24351f"/><ellipse cx="0" cy="0" rx="5" ry="9" fill="#fbfbf6"/><ellipse cx="0" cy="0" rx="2.4" ry="4" fill="#f08a5d"/><circle cx="0" cy="2.5" r="1.4" fill="#8cbf5a"/></g>`); },
-  addNigiri(i,[fish,stripe]){ const x=520+i*26; const top= stripe ? `<path d="M-11 -9 Q0 -15 11 -9 Q12 -4 9 -3 L-9 -3 Q-12 -4 -11 -9Z" fill="${fish}"/><path d="M-6 -11 l3 6 M0 -12 l2 7 M6 -11 l1 6" stroke="${stripe}" stroke-width="1.4"/>`
-      : `<rect x="-10" y="-12" width="20" height="8" rx="2" fill="${fish}"/><rect x="-2.5" y="-13" width="5" height="11" fill="#24351f"/>`;
-    $("#suNigiri").insertAdjacentHTML("beforeend",`<g transform="translate(${x},318)"><g class="nig"><ellipse cx="0" cy="-3" rx="10" ry="5" fill="#fbfbf6"/>${top}</g></g>`);
-    const g=$("#suNigiri").lastElementChild.firstElementChild; g.animate([{transform:"translateY(-40px)",opacity:0},{transform:"translateY(2px)",opacity:1,offset:.75},{transform:"none",opacity:1}],{duration:420,easing:"ease-out"}); }
+    // snow + chimney smoke + bobbing hut
+    this.flakes.forEach(k=>{ const y=(k.y+t*k.v)%500-10; k.c.setAttribute("cy",y.toFixed(1)); k.c.setAttribute("cx",(k.x+Math.sin(t+k.p)*8).toFixed(1)); });
+    const hot=clamp((t-4)/3)*(t<7.6?1:clamp(1-(t-7.6)/2));
+    this.smoke.forEach((c,i)=>{ const ph=((t*.5+i/5)%1); const big=(F.steam&&t<7.2)?1.8:1;
+      c.setAttribute("cx",(502+ph*26).toFixed(1)); c.setAttribute("cy",(204-ph*70).toFixed(1)); c.setAttribute("r",((7+ph*14)*big).toFixed(1)); c.setAttribute("opacity",(Math.sin(ph*Math.PI)*.55).toFixed(2)); });
+    $("#saHut").setAttribute("transform",`translate(0,${(Math.sin(t*1.6)*1.5).toFixed(2)})`);
+    $("#saHalo").setAttribute("opacity",(.45+hot*.5+Math.sin(t*9)*.04*hot).toFixed(2));
+    // 1) walk down the dock in robes, 2) step inside
+    this.P.forEach(p=>{
+      if(t<p.enter){ const k=clamp((t-.6)/(p.enter-.9)); const x=lerp(p.walk[0],p.walk[1],ease(k)); const moving=k>0&&k<1; const ph=t*11;
+        this.place(p,x,368+(moving?-Math.abs(Math.sin(ph))*2.5:0),0,1); this.feet(p,moving?ph:0); }
+      else if(t<7.4){ const v=clamp(1-(t-p.enter)/.3); this.place(p,p.walk[1]+ (1-v)*14,368,0,v.toFixed(2)); }
+    });
+    // door opens for them, closes behind them; bursts open at 7.3
+    const doorOpen=(t>3.2&&t<4.2)||(t>7.25&&t<8.4);
+    $("#saDoor").setAttribute("width",doorOpen?8:40); $("#saDoorWin").setAttribute("opacity",doorOpen?0:1);
+    if(t>3.4 && !F.in){ F.in=1; if(a) bell(N.G4,a.currentTime,.4,.06); }
+    // 3) heat: thermometer rises, steam on the stones
+    $("#saThermo").setAttribute("opacity",(clamp((t-4)*3)*clamp((7.6-t)*3)).toFixed(2));
+    const temp=Math.round(20+hot*70); $("#saTemp").textContent=temp+"°"; $("#saMerc").setAttribute("y",(124-(14+hot*90)).toFixed(1)); $("#saMerc").setAttribute("height",(14+hot*90).toFixed(1));
+    $("#saWinC").setAttribute("r",(15+hot*2+Math.sin(t*7)*hot).toFixed(2));
+    if(t>5.6 && !F.steam){ F.steam=1; if(a){ crackle(); bell(N.E5,a.currentTime,.3,.05); } }
+    $("#saBub1").setAttribute("opacity",(clamp((t-5.9)*4)*clamp((7.2-t)*4)).toFixed(2));
+    // 4) out of the door in swimsuits, run, jump
+    this.P.forEach(p=>{
+      if(t>=7.4 && t<p.jump[0]){ $("#"+p.id+"robe").setAttribute("opacity",0); $("#"+p.id+"suit").setAttribute("opacity",1);
+        const k=clamp((t-7.4)/(p.jump[0]-7.4)); const x=lerp(p.run[0],p.run[1],k); const ph=t*16;
+        this.place(p,x,368-Math.abs(Math.sin(ph))*4,6,1); this.feet(p,ph); }
+      else if(t>=p.jump[0]){ const k=clamp((t-p.jump[0])/.6); const x=lerp(p.run[1],p.jump[1],k); const y=lerp(368,458,k)-Math.sin(k*Math.PI)*80;
+        let rot=k<1?lerp(0,30,k):0, bob=0, sx=0;
+        if(k>=1){ const tw=t-p.jump[0]-.6; bob=Math.sin(tw*3)*2.5; if(p.who==="felix" && t>9.2 && t<10.6) sx=Math.sin(t*60)*2; }
+        this.place(p,x+sx,y+bob,rot,1); this.feet(p,0);
+        if(k>=1 && !F["sp"+p.id]){ F["sp"+p.id]=1; this.splash(p.jump[1]); }
+        if(k>=1 && p.who==="felix" && !F.cold){ F.cold=1; $("#saFface").innerHTML=saFace("felix","strain"); }
+      }
+    });
+    $("#saBub2").setAttribute("opacity",(clamp((t-9.2)*4)*clamp((10.6-t)*4)).toFixed(2));
+    if(t>9.2 && !F.brr){ F.brr=1; for(let i=0;i<6;i++) setTimeout(()=>squeak(260,200,.08,"square",.02),i*90); }
+    $("#saBub3").setAttribute("opacity",(clamp((t-10.6)*4)*clamp((11.9-t)*4)).toFixed(2));
+    if(t>10.6 && !F.again){ F.again=1; if(a) [N.E5,N.G4*2].forEach((f,i)=>bell(f,a.currentTime+i*.14,.5,.07)); }
+    if(t>11.8 && !F.card){ F.card=1; chime(); revealTitle("#saTitle","Sauna & cold plunge"); showCard("#saCard"); }
+    if(t>13) this.over=true;
+  }
 };
+$("#saReplay").onclick=()=>sauna.play();
+function fitSauna(){ $("#sauna").setAttribute("viewBox", innerWidth<560 ? "180 130 500 350" : "0 0 800 480"); }
+addEventListener("resize",fitSauna); fitSauna();
+
 function sparkleAt(_,x,y){ let s=""; for(let i=0;i<7;i++){ const a=i/7*Math.PI*2, r=rnd(16,30); s+=`<path transform="translate(${(x+Math.cos(a)*r).toFixed(0)},${(y+Math.sin(a)*r).toFixed(0)}) scale(.5)" d="M0 -12 L3.5 -4 L12 -3.5 L5.5 2 L7.5 10.5 L0 6 L-7.5 10.5 L-5.5 2 L-12 -3.5 L-3.5 -4Z" fill="#f2c14e"/>`; }
   const g=document.createElementNS(NS,"g"); g.innerHTML=s; $("#suSpark").appendChild(g); g.animate([{opacity:1,transform:"scale(.6)"},{opacity:0,transform:"scale(1.2)"}],{duration:900,easing:"ease-out",fill:"forwards"}).onfinish=()=>g.remove();
   g.style.transformBox="fill-box"; g.style.transformOrigin="center"; }
 function hideTitle(sel){ $(sel).innerHTML="Watch closely&hellip;"; }
 function revealTitle(sel,txt){ const h=$(sel); h.textContent=txt; h.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:600,easing:"ease-out"}); }
 function showCard(sel){ const c=$(sel); c.classList.add("show"); c.animate([{opacity:0,transform:"translate(-50%,-20%) rotate(6deg) scale(.8)"},{opacity:1,transform:"translate(-50%,-52%) rotate(-3deg) scale(1.03)",offset:.7},{opacity:1,transform:"translate(-50%,-50%) rotate(-2deg) scale(1)"}],{duration:750,easing:"ease-out"}); chime(); }
-$("#suReplay").onclick=()=>sushi.play();
-function fitSushi(){ $("#sushi").setAttribute("viewBox", innerWidth<560 ? "130 76 540 404" : "0 0 800 480"); }
-addEventListener("resize",fitSushi); fitSushi();
 
 function fitPil(){ $("#pil").setAttribute("viewBox", innerWidth<560 ? "90 40 700 430" : "0 0 800 480"); }
 addEventListener("resize",fitPil); fitPil();
