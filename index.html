@@ -470,6 +470,14 @@ body.portrait #int{touch-action:none}
 .vt-stub{display:flex;justify-content:space-between;align-items:center;padding:11px 20px 13px;font:700 11px "Work Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#4d5c54}
 .vt-stub b{font:700 18px "Josefin Sans",sans-serif;color:var(--tc);letter-spacing:.04em}
 @media (prefers-reduced-motion:reduce){.stage>svg{transition:none}}
+
+/* parade & friends wait until the story starts */
+body:not(.live) :is(.parade,.ride,.penguin,.moose,.winsleigh){animation-play-state:paused}
+/* lock on the envelope */
+.env-cd small{font-size:13px}
+.env.locked .env-seal{box-shadow:0 2px 6px rgba(0,0,0,.35), inset 0 0 0 3px rgba(255,255,255,.18), 0 0 0 4px rgba(242,208,122,.35)}
+.env.nope{animation:envNope .45s ease-in-out}
+@keyframes envNope{20%{transform:translateX(-10px) rotate(-2deg)}60%{transform:translateX(10px) rotate(2deg)}}
 </style>
 
 </head>
@@ -878,6 +886,7 @@ body.portrait #int{touch-action:none}
         <div class="env-seal" aria-hidden="true"><span>E</span></div>
       </div>
       <div class="env-hint" id="envHint">Tap the envelope</div>
+      <div class="countdown env-cd" id="envCd" hidden><div class="cd-tiles"><span><b id="ecD">–</b><i>days</i></span><span><b id="ecH">–</b><i>hrs</i></span><span><b id="ecM">–</b><i>min</i></span><span><b id="ecS">–</b><i>sec</i></span></div><small>until you can open it · Dec 24, 5 PM Toronto</small></div>
     </div>
     <div class="xcard" id="xcard" role="dialog" aria-labelledby="xcTitle" aria-hidden="true">
       <svg class="xc-holly" viewBox="0 0 120 50" aria-hidden="true"><path d="M58 30 q-30 -24 -54 -8 q14 2 12 10 q10 -6 14 4 q8 -8 28 -6z" fill="#2c6a50"/><path d="M62 30 q30 -24 54 -8 q-14 2 -12 10 q-10 -6 -14 4 q-8 -8 -28 -6z" fill="#246a4e"/><circle cx="54" cy="30" r="6" fill="#c8102e"/><circle cx="66" cy="30" r="6" fill="#c8102e"/><circle cx="60" cy="38" r="6" fill="#b02a36"/><circle cx="52" cy="28" r="1.6" fill="#fff" opacity=".7"/></svg>
@@ -1085,7 +1094,7 @@ body.portrait #int{touch-action:none}
         <p>It took us four years to see each other again. Four years is a very long time, but looking back, every single day of waiting was worth it.</p>
         <p>Your cheerful way, your laugh and your energy have truly made my life richer.</p>
         <p>I'm so incredibly happy that you trusted me and got on that plane to Lisbon, so we could fly on to Morocco together for the wedding. And floating over the desert with you in that hot air balloon is a moment I will never forget.</p>
-        <p>This Christmas I'm counting the sleeps until I'm in Toronto and can finally hug you again.</p>
+        <p>I miss you, Emma. More than I can put into words. This Christmas I'm counting the sleeps until I'm in Toronto and can finally hug you again.</p>
         <p>Merry Christmas.</p>
         <p class="sign">Yours, Felix</p>
       </div>
@@ -1443,6 +1452,13 @@ function tick(){ const left=new Date(CONFIG.unlockAtUTC)-Date.now(); const z=n=>
   const sec=Math.max(0,Math.floor(left/1000)); $("#cdD").textContent=Math.floor(sec/86400); $("#cdH").textContent=z(Math.floor(sec%86400/3600)); $("#cdM").textContent=z(Math.floor(sec%3600/60)); $("#cdS").textContent=z(sec%60);
   $("#cd").classList.toggle("gone", state.opened || left<=0); }
 setInterval(tick,1000);
+function updEnvLock(){ const left=new Date(CONFIG.unlockAtUTC)-Date.now(), lk=state.lock&&left>0, z=n=>String(n).padStart(2,"0");
+  if(typeof envOpened!=="undefined" && envOpened) return;
+  $("#envCd").hidden=!lk; $("#env").classList.toggle("locked",lk);
+  if(lk){ const sec=Math.floor(left/1000); $("#ecD").textContent=Math.floor(sec/86400); $("#ecH").textContent=z(Math.floor(sec%86400/3600)); $("#ecM").textContent=z(Math.floor(sec%3600/60)); $("#ecS").textContent=z(sec%60); }
+  const h=$("#envHint"); if(!h.dataset.busy) h.textContent = lk ? "Sealed until Christmas Eve" : "Tap the envelope";
+}
+setInterval(updEnvLock,1000);
 let toastT;
 function toast(html,ms=3200){ const t=$("#toast"); t.innerHTML=html; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),ms); }
 
@@ -1556,7 +1572,7 @@ function tumble(){
   };
 }
 $("#app").classList.add("intro");
-$("#begin").onclick=()=>{ unlockAudio(); $("#start").classList.add("gone"); $("#app").classList.remove("intro"); setTimeout(()=>{ $("#start").hidden=true; },1000); ac(); setMusic(true); startStory(); };
+$("#begin").onclick=()=>{ unlockAudio(); document.body.classList.add("live"); $("#start").classList.add("gone"); $("#app").classList.remove("intro"); setTimeout(()=>{ $("#start").hidden=true; },1000); ac(); setMusic(true); startStory(); };
 $("#goOut").onclick=stepOutside; $("#goIn").onclick=stepInside;
 $("#house").addEventListener("click",()=>{ if($("#app").classList.contains("outside")) stepInside(); });
 $("#skip").onclick=()=>{ $("#flash").classList.add("on"); setTimeout(()=>goInside(true),350); };
@@ -1986,13 +2002,16 @@ function paper(){ const a=ac(); if(!a) return; const t=a.currentTime, len=.5, bu
   for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2);
   const src=a.createBufferSource(); src.buffer=buf; const f=a.createBiquadFilter(); f.type="highpass"; f.frequency.value=1800; const g=a.createGain(); g.gain.value=.12; src.connect(f); f.connect(g); g.connect(a.destination); src.start(t); }
 let envOpened=false;
+function envLocked(){ return state.lock && new Date(CONFIG.unlockAtUTC)-Date.now()>0; }
 function openEnvelope(){ unlockAudio();
-  if(envOpened) return; envOpened=true; ac(); paper();
+  if(envOpened) return;
+  if(envLocked()){ const e=$("#env"); e.classList.remove("nope"); void e.offsetWidth; e.classList.add("nope"); const h=$("#envHint"); h.dataset.busy=1; h.textContent="Not yet! It opens on Christmas Eve."; const a=ac(); if(a){ bell(N.D5,a.currentTime,.5,.06); bell(N.B4,a.currentTime+.18,.6,.06); } clearTimeout(window.envT); window.envT=setTimeout(()=>{ delete $("#envHint").dataset.busy; $("#env").classList.remove("nope"); updEnvLock(); },2600); return; } envOpened=true; ac(); paper();
   $("#env").classList.add("opening"); $("#envHint").textContent="";
   setTimeout(()=>{ $("#envScene").classList.add("away"); setTimeout(()=>{ $("#envScene").hidden=true; },900); const c=$("#xcard"); c.classList.add("on"); c.setAttribute("aria-hidden","false"); const a=ac(); if(a){ [N.G4,N.B4,N.D5].forEach((f,i)=>bell(f*2,a.currentTime+i*.1,1.2,.07)); } setTimeout(()=>$("#begin").focus({preventScroll:true}),400); },1250);
 }
 $("#env").addEventListener("click",openEnvelope);
 $("#env").addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openEnvelope(); } });
+updEnvLock();
 
 /* ================= easter eggs ================= */
 let eggsFound=0;
