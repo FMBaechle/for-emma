@@ -447,6 +447,29 @@ body.portrait #int{touch-action:none}
 @media (prefers-reduced-motion: reduce){
   .aurora,.hop,.wave,.nod,.graze,.tail,.legF,.legB,.winsleigh{animation:none!important}
 }
+
+/* ticket variant A: ticket replaces the stage */
+.vticket{display:none}
+.stage.tix{background:transparent;display:grid;place-items:center;padding:14px 0 18px;overflow:visible}
+.stage.tix>svg{position:absolute;inset:0;opacity:0;pointer-events:none}
+.stage>svg{transition:opacity .45s}
+.vticket.show{display:block;position:relative;width:min(330px,88%);background:#fff;border-radius:16px;overflow:hidden;text-align:left;color:#14281f;transform:rotate(-1.5deg);--tc:#1f4d3a;box-shadow:0 0 0 2px var(--tc) inset,0 10px 0 rgba(0,0,0,.12)}
+.vticket.vt-red{--tc:#c8102e}
+.vt-top{background:var(--tc);color:#fff;padding:11px 18px;display:flex;justify-content:space-between;gap:8px;font:700 10.5px "Work Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.vt-main{padding:18px 20px 14px}
+.vticket h3{font:700 26px/1.05 "Josefin Sans",sans-serif!important;text-transform:uppercase;letter-spacing:.03em;margin:0;color:#14281f}
+.vt-at{font:400 14px "Work Sans",sans-serif;color:#4d5c54;margin:6px 0 14px}
+.vticket dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 14px;align-items:baseline}
+.vticket dt{font:700 10px "Work Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#c8102e}
+.vt-red dt{color:#1f4d3a}
+.vticket dd{margin:0;font:600 14px "Work Sans",sans-serif;color:#14281f}
+.vt-note{font:600 22px/1.1 "Caveat",cursive;color:var(--tc);margin-top:14px}
+.vt-perf{position:relative;border-top:2px dashed #cfd9d3;margin:0 14px}
+.vt-perf::before,.vt-perf::after{content:"";position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--tc) inset}
+.vt-perf::before{left:-24px}.vt-perf::after{right:-24px}
+.vt-stub{display:flex;justify-content:space-between;align-items:center;padding:11px 20px 13px;font:700 11px "Work Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#4d5c54}
+.vt-stub b{font:700 18px "Josefin Sans",sans-serif;color:var(--tc);letter-spacing:.04em}
+@media (prefers-reduced-motion:reduce){.stage>svg{transition:none}}
 </style>
 
 </head>
@@ -939,18 +962,19 @@ body.portrait #int{touch-action:none}
           <g id="bub3" opacity="0"><rect x="570" y="214" width="210" height="60" rx="22" fill="#fff"/><path d="M640 272 l2 18 l14 -18z" fill="#fff"/><text x="675" y="240" text-anchor="middle" font-family="Caveat, cursive" font-size="24" fill="#14281f">I'm okay!</text><text x="675" y="264" text-anchor="middle" font-family="Caveat, cursive" font-size="20" fill="#5c7d6e">Totally planned.</text></g>
           <g id="dizzy" opacity="0"></g>
         </svg>
-        <div class="giftcard ticket" id="pilCard" role="group" aria-label="Your present: a ticket for one Reformer class at Reformd, Toronto">
-          <div class="tk-main">
-            <div class="tk-top"><span>Admit two</span><span>Christmas 2026</span></div>
-            <h3>Reformer Class</h3>
-            <div class="tk-at">at <b>Reformd</b> · Toronto</div>
-            <dl class="tk-f"><div><dt>Date</dt><dd>You choose</dd></div><div><dt>Valid</dt><dd>One time only</dd></div><div><dt>Dress code</dt><dd>Tutu optional</dd></div></dl>
-            <div class="hand">I'll practise staying on. Promise.</div>
+        <div class="vticket vt-green" id="pilCard" role="group" aria-label="Your present: a ticket for two to a Reformer class at Reformd, Toronto">
+          <div class="vt-top"><span>Admit two</span><span>Christmas 2026</span></div>
+          <div class="vt-main">
+            <h3>Reformer<br>Class</h3>
+            <div class="vt-at">at <b>Reformd</b> · Toronto</div>
+            <dl><dt>Date</dt><dd>You choose</dd><dt>Valid</dt><dd>One time only</dd><dt>Dress code</dt><dd>Tutu optional</dd></dl>
+            <div class="vt-note">I'll practise staying on. Promise.</div>
           </div>
-          <div class="tk-stub"><div class="tk-stubin"><span>E &amp; F</span><b>No. 2412</b></div></div>
+          <div class="vt-perf"></div>
+          <div class="vt-stub"><span>E &amp; F</span><b>No. 2412</b></div>
         </div>
       </div>
-      <div class="row"><button class="btn" id="pilReplay">Play again</button></div>
+      <div class="row"><button class="btn" id="pilReplay"><span aria-hidden="true">▶&#xFE0E;</span> Watch again</button></div>
     </div>
   </div>
 </div>
@@ -1033,18 +1057,19 @@ body.portrait #int{touch-action:none}
           <g id="saBub2" opacity="0"><rect x="530" y="236" width="140" height="40" rx="20" fill="#fff"/><path d="M630 274 l6 14 l10 -14z" fill="#fff"/><text x="600" y="263" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-weight="700" font-size="18" fill="#1f4d3a">BRRRRR!</text></g>
           <g id="saBub3" opacity="0"><rect x="430" y="236" width="130" height="40" rx="20" fill="#fff"/><path d="M540 274 l14 16 l2 -16z" fill="#fff"/><text x="495" y="263" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-weight="700" font-size="18" fill="#c8102e">AGAIN!</text></g>
         </svg>
-        <div class="giftcard ticket saunaT" id="saCard" role="group" aria-label="Your present: a ticket for two to Saunoa, the floating sauna and cold plunge on the Toronto waterfront">
-          <div class="tk-main">
-            <div class="tk-top"><span>Admit two</span><span>Christmas 2026</span></div>
-            <h3>Sauna &amp; Cold Plunge</h3>
-            <div class="tk-at">at <b>Saunoa</b> · Toronto waterfront</div>
-            <dl class="tk-f"><div><dt>Date</dt><dd>You choose</dd></div><div><dt>Valid</dt><dd>One time only</dd></div><div><dt>Bring</dt><dd>Toque &amp; courage</dd></div></dl>
-            <div class="hand">I'll jump in first. Probably.</div>
+        <div class="vticket vt-red" id="saCard" role="group" aria-label="Your present: a ticket for two to Saunoa, the floating sauna and cold plunge on the Toronto waterfront">
+          <div class="vt-top"><span>Admit two</span><span>Christmas 2026</span></div>
+          <div class="vt-main">
+            <h3>Sauna &amp;<br>Cold Plunge</h3>
+            <div class="vt-at">at <b>Saunoa</b> · Toronto waterfront</div>
+            <dl><dt>Date</dt><dd>You choose</dd><dt>Valid</dt><dd>One time only</dd><dt>Bring</dt><dd>Toque &amp; courage</dd></dl>
+            <div class="vt-note">I'll jump in first. Probably.</div>
           </div>
-          <div class="tk-stub"><div class="tk-stubin"><span>E &amp; F</span><b>No. 2512</b></div></div>
+          <div class="vt-perf"></div>
+          <div class="vt-stub"><span>E &amp; F</span><b>No. 2512</b></div>
         </div>
       </div>
-      <div class="row"><button class="btn" id="saReplay">Play again</button></div>
+      <div class="row"><button class="btn" id="saReplay"><span aria-hidden="true">▶&#xFE0E;</span> Watch again</button></div>
     </div>
   </div>
 </div>
@@ -1752,7 +1777,7 @@ const pil={
   refreshFaces(){ if(!this.E) return; const a=this.E.mood,b=this.F.mood; this.E.mood=this.F.mood=null; setMood(this.E,a||"happy"); setMood(this.F,b||"happy"); },
   play(){
     if(!this.E) this.build();
-    cancelAnimationFrame(this.raf); this.t0=performance.now(); this.flags={}; $("#pilCard").classList.remove("show"); hideTitle("#pilTitle");
+    cancelAnimationFrame(this.raf); this.t0=performance.now(); this.flags={}; hideCard("#pilCard"); hideTitle("#pilTitle");
     ["#bub1","#bub2","#bub3","#dizzy"].forEach(s=>$(s).setAttribute("opacity",0));
     setMood(this.E,"happy"); setMood(this.F,"happy");
     const step=now=>{ this.frame((now-this.t0)/1000); if(!this.over) this.raf=requestAnimationFrame(step); };
@@ -1824,7 +1849,7 @@ const pil={
         if(lt>3.4) setMood(F,"happy");
         $("#bub2").setAttribute("opacity",clamp((lt-.3)*4)*clamp((3.6-lt)*3));
         $("#bub3").setAttribute("opacity",clamp((lt-1.4)*4)*clamp((4.6-lt)*3));
-        if(lt>4.4 && !this.flags.card){ this.flags.card=1; revealTitle("#pilTitle","Our Reformer date"); $("#pilCard").classList.add("show"); $("#pilCard").animate([{opacity:0,transform:"translate(-50%,-20%) rotate(6deg) scale(.8)"},{opacity:1,transform:"translate(-50%,-52%) rotate(-3deg) scale(1.03)",offset:.7},{opacity:1,transform:"translate(-50%,-50%) rotate(-2deg) scale(1)"}],{duration:750,easing:"ease-out"}); chime(); }
+        if(lt>4.4 && !this.flags.card){ this.flags.card=1; revealTitle("#pilTitle","Our Reformer date"); showCard("#pilCard"); }
         if(lt>6){ this.over=true; }
       }
     }
@@ -1877,7 +1902,7 @@ const sauna={
   play(){
     if(!this.built) this.build(); else $("#saFface").innerHTML=saFace("felix","smile");
     cancelAnimationFrame(this.raf); this.t0=performance.now(); this.flags={}; this.over=false;
-    $("#saCard").classList.remove("show"); hideTitle("#saTitle"); $("#saSplash").innerHTML="";
+    hideCard("#saCard"); hideTitle("#saTitle"); $("#saSplash").innerHTML="";
     this.P.forEach(p=>{ $("#"+p.id+"suit").setAttribute("opacity",0); $("#"+p.id+"robe").setAttribute("opacity",1); });
     const step=now=>{ this.frame((now-this.t0)/1000); if(!this.over) this.raf=requestAnimationFrame(step); };
     this.raf=requestAnimationFrame(step);
@@ -1936,7 +1961,7 @@ const sauna={
     if(t>9.2 && !F.brr){ F.brr=1; for(let i=0;i<6;i++) setTimeout(()=>squeak(260,200,.08,"square",.02),i*90); }
     $("#saBub3").setAttribute("opacity",(clamp((t-10.6)*4)*clamp((11.9-t)*4)).toFixed(2));
     if(t>10.6 && !F.again){ F.again=1; if(a) [N.E5,N.G4*2].forEach((f,i)=>bell(f,a.currentTime+i*.14,.5,.07)); }
-    if(t>11.8 && !F.card){ F.card=1; chime(); revealTitle("#saTitle","Sauna & cold plunge"); showCard("#saCard"); }
+    if(t>11.8 && !F.card){ F.card=1; revealTitle("#saTitle","Sauna & cold plunge"); showCard("#saCard"); }
     if(t>13) this.over=true;
   }
 };
@@ -1949,7 +1974,8 @@ function sparkleAt(_,x,y){ let s=""; for(let i=0;i<7;i++){ const a=i/7*Math.PI*2
   g.style.transformBox="fill-box"; g.style.transformOrigin="center"; }
 function hideTitle(sel){ $(sel).innerHTML="Watch closely&hellip;"; }
 function revealTitle(sel,txt){ const h=$(sel); h.textContent=txt; h.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:600,easing:"ease-out"}); }
-function showCard(sel){ const c=$(sel); c.classList.add("show"); c.animate([{opacity:0,transform:"translate(-50%,-20%) rotate(6deg) scale(.8)"},{opacity:1,transform:"translate(-50%,-52%) rotate(-3deg) scale(1.03)",offset:.7},{opacity:1,transform:"translate(-50%,-50%) rotate(-2deg) scale(1)"}],{duration:750,easing:"ease-out"}); chime(); }
+function showCard(sel){ const c=$(sel), st=c.closest(".stage"); st.classList.add("tix"); c.classList.add("show"); c.animate([{opacity:0,transform:"translateY(-60px) rotate(5deg) scale(.92)"},{opacity:1,transform:"translateY(6px) rotate(-2.5deg)",offset:.7},{opacity:1,transform:"rotate(-1.5deg)"}],{duration:800,easing:"ease-out"}); chime(); }
+function hideCard(sel){ const c=$(sel); c.classList.remove("show"); c.closest(".stage").classList.remove("tix"); }
 
 function fitPil(){ $("#pil").setAttribute("viewBox", innerWidth<560 ? "90 40 700 430" : "0 0 800 480"); }
 addEventListener("resize",fitPil); fitPil();
