@@ -934,7 +934,7 @@ body.portrait #int{touch-action:none}
           <g id="refF" transform="translate(110,370)"></g>
 
           <!-- speech bubbles -->
-          <g id="bub1" opacity="0"><rect x="16" y="196" width="150" height="40" rx="20" fill="#fff"/><path d="M146 232 l26 16 l-6 -18z" fill="#fff"/><text x="91" y="223" text-anchor="middle" font-family="Caveat, cursive" font-size="24" fill="#14281f">Watch this!</text></g>
+          <g id="bub1" opacity="0" transform="translate(92,-8)"><rect x="16" y="196" width="150" height="40" rx="20" fill="#fff"/><path d="M146 232 l26 16 l-6 -18z" fill="#fff"/><text x="91" y="223" text-anchor="middle" font-family="Caveat, cursive" font-size="24" fill="#14281f">Watch this!</text></g>
           <g id="bub2" opacity="0"><rect x="196" y="52" width="150" height="40" rx="20" fill="#fff"/><path d="M250 90 l6 18 l12 -18z" fill="#fff"/><text x="271" y="79" text-anchor="middle" font-family="Caveat, cursive" font-size="25" fill="#b3122b">Ha ha ha!</text></g>
           <g id="bub3" opacity="0"><rect x="570" y="214" width="210" height="60" rx="22" fill="#fff"/><path d="M640 272 l2 18 l14 -18z" fill="#fff"/><text x="675" y="240" text-anchor="middle" font-family="Caveat, cursive" font-size="24" fill="#14281f">I'm okay!</text><text x="675" y="264" text-anchor="middle" font-family="Caveat, cursive" font-size="20" fill="#5c7d6e">Totally planned.</text></g>
           <g id="dizzy" opacity="0"></g>
@@ -1003,8 +1003,8 @@ body.portrait #int{touch-action:none}
             <rect id="saDoor" x="372" y="298" width="40" height="70" rx="3" fill="#8b5a3c"/>
             <rect x="380" y="306" width="24" height="18" rx="3" fill="url(#saWin)" id="saDoorWin"/>
             <circle cx="406" cy="336" r="2.6" fill="#f2c14e"/>
-            <rect x="420" y="250" width="40" height="14" rx="3" fill="#c8102e"/>
-            <text x="440" y="261" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-weight="700" font-size="10" letter-spacing="1.5" fill="#fff">SAUNA</text>
+            <rect x="408" y="248" width="64" height="18" rx="3" fill="#c8102e"/>
+            <text x="440" y="258" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-weight="700" font-size="11" letter-spacing="1.2" fill="#fff" dominant-baseline="middle">SAUNA</text>
             <path d="M552 368 v40 M566 368 v40 M552 382 h14 M552 396 h14" stroke="#c9c9d6" stroke-width="3"/>
           </g>
           <!-- dock -->
@@ -1093,7 +1093,7 @@ let VB={}, SL=.72;
 function fit(){
   const portrait = innerWidth/innerHeight < 0.95;
   VB.ext = portrait ? [300,-150,440,860] : [0,-120,1000,820];
-  const keepX = VB.int && VB.int[2]===440 ? VB.int[0] : 385;
+  const keepX = VB.int && VB.int[2]===440 ? VB.int[0] : 375;
   VB.int = portrait ? [keepX,-160,440,900] : [0,-90,1000,790];
   document.body.classList.toggle("portrait", portrait);
   SL = portrait ? .52 : .72; $("#sleighInner").setAttribute("transform",`scale(${SL})`);
@@ -1373,6 +1373,11 @@ function loop(){
 
 /* ================= sound (generated, no files) ================= */
 let AC=null, musicOn=false, musicTimer=null, musicBus=null;
+/* iOS: let sound play even with the ring/silent switch on, and wake the audio context inside the tap */
+let silentEl=null;
+function unlockAudio(){ try{ if(navigator.audioSession) navigator.audioSession.type="playback"; }catch(e){}
+  try{ if(!silentEl){ silentEl=new Audio("data:audio/wav;base64,UklGRsQPAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YaAPAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA"); silentEl.loop=true; silentEl.setAttribute("playsinline",""); silentEl.volume=.01; } const pr=silentEl.play(); if(pr&&pr.catch) pr.catch(()=>{}); }catch(e){}
+  const a=ac(); if(a){ try{ const b=a.createBuffer(1,1,22050), src=a.createBufferSource(); src.buffer=b; src.connect(a.destination); src.start(0); }catch(e){} if(a.state!=="running") a.resume(); } }
 function ac(){ if(!AC){ try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){} } if(AC&&AC.state==="suspended") AC.resume(); return AC; }
 function bell(freq,t,dur=1.6,vol=.18,dest){
   const a=ac(); if(!a) return; const o=a.createOscillator(), o2=a.createOscillator(), g=a.createGain(), g2=a.createGain();
@@ -1526,17 +1531,17 @@ function tumble(){
   };
 }
 $("#app").classList.add("intro");
-$("#begin").onclick=()=>{ $("#start").classList.add("gone"); $("#app").classList.remove("intro"); setTimeout(()=>{ $("#start").hidden=true; },1000); ac(); setMusic(true); startStory(); };
+$("#begin").onclick=()=>{ unlockAudio(); $("#start").classList.add("gone"); $("#app").classList.remove("intro"); setTimeout(()=>{ $("#start").hidden=true; },1000); ac(); setMusic(true); startStory(); };
 $("#goOut").onclick=stepOutside; $("#goIn").onclick=stepInside;
 $("#house").addEventListener("click",()=>{ if($("#app").classList.contains("outside")) stepInside(); });
 $("#skip").onclick=()=>{ $("#flash").classList.add("on"); setTimeout(()=>goInside(true),350); };
 
 /* ================= small gifts (after opening) ================= */
 const GIFTS=[
-  {id:"pilates", x:432,y:650, w:60,h:48, box:"#f08aa0", rib:"#fff3c4", tag:"no. 1", modal:"m-pilates"},
-  {id:"sauna",   x:555,y:664, w:58,h:44, box:"#f4f1ea", rib:"#c8102e", tag:"no. 2", modal:"m-sauna"},
-  {id:"p1",      x:680,y:624, w:64,h:54, box:"#296348", rib:"#f2c14e", tag:"no. 3", person:true},
-  {id:"letter",  x:782,y:662, w:54,h:36, box:"#fff3e2", rib:"#c8102e", tag:"a letter", modal:"m-letter", env:true},
+  {id:"pilates", x:448,y:650, w:60,h:48, box:"#f08aa0", rib:"#fff3c4", tag:"no. 1", modal:"m-pilates"},
+  {id:"sauna",   x:548,y:664, w:58,h:44, box:"#f4f1ea", rib:"#c8102e", tag:"no. 2", modal:"m-sauna"},
+  {id:"p1",      x:650,y:624, w:64,h:54, box:"#296348", rib:"#f2c14e", tag:"no. 3", person:true},
+  {id:"letter",  x:742,y:662, w:54,h:36, box:"#fff3e2", rib:"#c8102e", tag:"a letter", modal:"m-letter", env:true},
 ];
 function giftMarkup(g){
   const w=g.w,h=g.h, lid=10;
@@ -1592,7 +1597,7 @@ function tryOpenBig(){
   big.classList.add("shake"); const a=ac(); if(a){bell(N.D5,a.currentTime,.6,.08);bell(N.D5,a.currentTime+.25,.6,.08);}
   setTimeout(()=>{ big.classList.remove("shake"); big.classList.add("open"); chime(); const r=$("#bigBody").getBoundingClientRect(); burstAt(r.left+r.width/2, r.top+r.height/2); },1000);
   setTimeout(revealSmallGifts,1700);
-  setTimeout(()=>{ big.style.display="none"; if(VB.int[2]<1000) setIntX(385,true); $("#sub").textContent="Two adventures for us, and one surprise."; $("#hint").textContent="Start with the pink one"; $("#hint").classList.add("show"); },2900);
+  setTimeout(()=>{ big.style.display="none"; if(VB.int[2]<1000) setIntX(375,true); $("#sub").textContent="Two adventures for us, and one surprise."; $("#hint").textContent="Start with the pink one"; $("#hint").classList.add("show"); },2900);
 }
 big.addEventListener("click",tryOpenBig);
 big.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tryOpenBig()}});
@@ -1955,7 +1960,7 @@ function paper(){ const a=ac(); if(!a) return; const t=a.currentTime, len=.5, bu
   for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2);
   const src=a.createBufferSource(); src.buffer=buf; const f=a.createBiquadFilter(); f.type="highpass"; f.frequency.value=1800; const g=a.createGain(); g.gain.value=.12; src.connect(f); f.connect(g); g.connect(a.destination); src.start(t); }
 let envOpened=false;
-function openEnvelope(){
+function openEnvelope(){ unlockAudio();
   if(envOpened) return; envOpened=true; ac(); paper();
   $("#env").classList.add("opening"); $("#envHint").textContent="";
   setTimeout(()=>{ $("#envScene").classList.add("away"); setTimeout(()=>{ $("#envScene").hidden=true; },900); const c=$("#xcard"); c.classList.add("on"); c.setAttribute("aria-hidden","false"); const a=ac(); if(a){ [N.G4,N.B4,N.D5].forEach((f,i)=>bell(f*2,a.currentTime+i*.1,1.2,.07)); } setTimeout(()=>$("#begin").focus({preventScroll:true}),400); },1250);
