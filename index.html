@@ -1,7 +1,18 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#070a22">
+<meta name="theme-color" content="#c8102e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Merry Christmas, Emma">
+<meta property="og:description" content="Santa left something for you in a little house far, far away.">
+<meta property="og:url" content="https://fmbaechle.github.io/for-emma/">
+<meta property="og:image" content="https://fmbaechle.github.io/for-emma/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fmbaechle.github.io/for-emma/preview.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23c8102e%27/%3E%3Cpath d=%27M16 5l3 8 8 3-8 3-3 8-3-8-8-3 8-3z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="preview-icon.png">
 <title>Christmas for Emma</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Josefin+Sans:wght@600;700&family=Work+Sans:wght@400;500;600;700;800&display=swap">
@@ -1067,7 +1078,7 @@ const CONFIG = {
   herName: "Emma",
   unlockAtUTC: "2026-12-24T22:00:00Z"   // 24.12.2026, 17:00 Toronto (EST = UTC-5)
 };
-const state = { lock:true, opened:false, inside:false, photos:{felix:PHOTO_F, emma:PHOTO_E, us:PHOTO_U}, done:new Set() };
+const state = { lock:!/[?&]nordpol=2412(&|$)/.test(location.search), opened:false, inside:false, photos:{felix:PHOTO_F, emma:PHOTO_E, us:PHOTO_U}, done:new Set() };
 const $ = s => document.querySelector(s);
 const NS = "http://www.w3.org/2000/svg";
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
